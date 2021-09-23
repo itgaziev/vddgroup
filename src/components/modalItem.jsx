@@ -1,0 +1,243 @@
+import React from 'react'
+import {View, Text, TextInput, TouchableOpacity, StyleSheet} from 'react-native'
+import { Document } from '../helper'
+import { AppContext } from '../store'
+import { colors, fonts, sizes, width } from '../themes'
+
+export const ModalItemDocument = (props) => {
+    const { 
+        product_name,
+        parameter_value,
+        parameter_code,
+        stock,
+        product_code,
+        product_sku,
+        product_counter,
+        prices,
+        addProduct,
+        state
+    } = props
+    const [ quantity, setQuantity ] = React.useState("")
+    const [ price, setPrice ] = React.useState(null)
+    const getTitle = () => {
+        if(parameter_value !== null) {
+            return product_name + ' Хар(' + parameter_value + ')'
+        }
+
+        return product_name
+    }
+
+    const storeView = (store, index) => {
+        let count = 0;
+        stock.map(value => {
+            if(value.store_code == store.store_code) count = value.count
+        })
+
+        return <Text key={index} style={ { fontSize: sizes.small } }>{ store.store_name + ': ' + count + ' ' + product_counter }</Text>
+    }
+
+    const priceView = (price, index) => {
+        let priceNum = 0;
+        prices.map(value => {
+            if(value.price_code == price.price_code) priceNum = value.price
+        })
+
+        return <Text key={index} style={ { fontSize: sizes.small } }>{ price.price_name + ': ' + Document.priceFormat(priceNum) + ' руб.' }</Text>
+    }
+
+    const onChangeQuantity = (text) => {
+        let newText = '';
+        let numbers = '0123456789.';
+        
+        for (var i=0; i < text.length; i++) {
+            if(numbers.indexOf(text[i]) > -1 ) {
+                newText = newText + text[i];
+                if(text[i]=="."){
+                  numbers = '0123456789'
+                }
+            }
+            else {
+                // your call back function
+                alert("Пожалуйста укажите числовое или дробное значение");
+                return;
+            }
+        }
+
+        setQuantity( newText )
+    }
+
+    const addProductHandle = () => {
+        const item = {
+            prices : prices,
+            stock : stock,
+            product_code : product_code,
+            parameter_code : parameter_code,
+            parameter_value : parameter_value,
+            product_sku : product_sku,
+            product_counter : product_counter,
+            product_name : product_name,
+            count : parseFloat(quantity),
+            price : price
+        }
+
+        addProduct(item)
+    }
+
+    React.useEffect(() => setQuantity('1'), [])
+
+    return (
+        <View style={ styles.item }>
+            <View style={ styles.row }>
+                <Text style={{ fontSize: sizes.small }}>Код товара: { product_code }</Text>
+                <Text style={{ fontSize: sizes.small }}>Артикул: { product_sku }</Text>
+            </View>
+            <Text style={ styles.title }>{ getTitle() }</Text>
+            <View style={ styles.row }>
+                <View style={ styles.left }>
+                    {
+                        state.stores.map((store, index) => {
+                            return storeView(store, index)
+                        })
+                    }
+                </View>
+                <View style={ styles.right }>
+                    {
+                        state.prices.map((price, index) => {
+                            return priceView(price, index)
+                        })
+                    }
+                </View>
+            </View>
+            <View style={ styles.quantity }>
+                <TextInput
+                    style={ styles.quantityInput }
+                    keyboardType='numeric'
+                    value={(quantity).toString()}
+                    onChangeText={ text => onChangeQuantity(text) }
+                />
+                <TouchableOpacity style={ styles.add } onPress={() => addProductHandle() }>
+                    <Text style={ styles.addText }>Добавить</Text>
+                </TouchableOpacity>
+            </View>
+        </View>
+    )
+}
+
+
+export const ModalItemScanner = (props) => {
+    const { 
+        product_name,
+        parameter_value,
+        parameter_code,
+        stock,
+        product_code,
+        product_sku,
+        product_counter,
+        prices,
+        state
+    } = props
+
+    const getTitle = () => {
+        if(parameter_value !== null) {
+            return product_name + ' Хар(' + parameter_value + ')'
+        }
+
+        return product_name
+    }
+
+    const storeView = (store, index) => {
+        let count = 0;
+        stock.map(value => {
+            if(value.store_code == store.store_code) count = value.count
+        })
+
+        return <Text key={index} style={ { fontSize: sizes.small } }>{ store.store_name + ': ' + count + ' ' + product_counter }</Text>
+    }
+
+    const priceView = (price, index) => {
+        let priceNum = 0;
+        prices.map(value => {
+            if(value.price_code == price.price_code) priceNum = value.price
+        })
+
+        return <Text key={index} style={ { fontSize: sizes.small } }>{ price.price_name + ': ' + Document.priceFormat(priceNum) + ' руб.' }</Text>
+    }
+
+    return (
+        <View style={ styles.item }>
+            <View style={ styles.row }>
+                <Text style={{ fontSize: sizes.small }}>Код товара: { product_code }</Text>
+                <Text style={{ fontSize: sizes.small }}>Артикул: { product_sku }</Text>
+            </View>
+            <Text style={ styles.title }>{ getTitle() }</Text>
+            <View style={ styles.row }>
+                <View style={ styles.left }>
+                    {
+                        state.stores.map((store, index) => {
+                            return storeView(store, index)
+                        })
+                    }
+                </View>
+                <View style={ styles.right }>
+                    {
+                        state.prices.map((price, index) => {
+                            return priceView(price, index)
+                        })
+                    }
+                </View>
+            </View>
+        </View>
+    )
+}
+
+const styles = StyleSheet.create({
+    item : {
+        paddingVertical: 15,
+        paddingHorizontal: 15,
+    },
+    row : {
+        flexDirection: 'row',
+        justifyContent: 'space-between'
+    },
+    right: {
+        alignItems: 'flex-end'
+    },
+    title : {
+        textAlign: 'center',
+        fontFamily: fonts.bold,
+        fontSize: sizes.big,
+        height: 45,
+        marginTop: 10,
+        overflow: 'hidden'
+    },
+    quantity: {
+        justifyContent: 'center',
+        alignItems: 'center',
+        paddingVertical: 15
+    },
+    quantityInput : {
+        marginTop: 25,
+        borderRadius: 5,
+        borderWidth: 1,
+        borderColor: colors.lightDark,
+        width: width * 0.8,
+        textAlign: 'center',
+        paddingVertical: 5,
+        paddingHorizontal: 15,
+        fontFamily: fonts.bold
+    },
+    add: {
+        marginTop: 25,
+        width: width * 0.8,
+        backgroundColor: colors.primary,
+        paddingVertical: 10,
+        paddingHorizontal: 15,
+        borderRadius: 5,
+    },
+    addText: {
+        color: '#FFF',
+        fontFamily: fonts.bold,
+        fontSize: 18,
+        textAlign: 'center'
+    },
+})

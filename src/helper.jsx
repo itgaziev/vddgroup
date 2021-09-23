@@ -1,0 +1,60 @@
+import Moment from 'moment'
+
+export const Document = {
+    getNameData : (document, state) => {
+        const { userID } = state
+
+        const namedata = {
+            title : Document.getTitle(document.type, document.id),
+            access : "Просмотр",
+            status : "Новый",
+            username : "Неизвестно",
+            storename : "Не определено",
+            totalCount : '2 000',
+            totalPrice : '12 345 руб.'        
+        }
+
+        //TODO : set access name
+        if(document.user_id == userID) namedata.access = 'Владелец'
+        let access = JSON.parse(document.access)
+        access.map(val => { if(val == userID) namedata.access = 'Изменения' })
+
+        //TODO : set status name
+        switch(document.status) {
+            case '0': namedata.status = 'Новый'; break;
+            case '1': namedata.status = 'Проведен'; break;
+            case '2': namedata.status = 'В архиве'; break;
+            default : namedata.status = 'Новый'; break;
+        }
+
+        //TODO : set username
+        state.users.map(user => { if(user.id == document.user_id) namedata.username = user.name })
+
+        //TODO : set store name
+        state.stores.map(store => { if(store.store_code == document.store_code) namedata.storename = store.store_name })
+
+
+        return namedata
+    },
+    getStatusData : () => {
+        return [
+            { id : 0, name : 'Новый' },
+            { id : 1, name : 'Проведен' },
+            { id : 2, name : 'В архиве' },
+        ]
+    },
+    getTitle : (type, id) => {
+        switch(type) {
+            case 'stock' : return 'Инвентаризация №' + id; break;
+            case 'order' : return 'Заказ №' + id; break;
+            case 'reciept' : return 'Приходная №' + id; break;
+            default : return 'Неизвестный документ №' + id; break;
+        }
+    },
+    formatDate : (date) => {
+        return Moment(date).format('DD.MM.YYYY hh:mm')
+    },
+    priceFormat : (price) => {
+        return parseFloat(price).toFixed(2).replace(/(\d)(?=(\d{3})+(?!\d))/g, '$1 ')
+    }
+}
