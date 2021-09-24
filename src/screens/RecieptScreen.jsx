@@ -30,6 +30,12 @@ export const RecieptScreen = (props) => {
 
         setLoaded(true)
     }
+    React.useEffect(() => {
+        const unsubscribe = navigation.addListener('focus', () => {
+            initialApp()
+        })
+        return unsubscribe
+    }, [navigation])
 
     React.useEffect(() => {
         initialApp()

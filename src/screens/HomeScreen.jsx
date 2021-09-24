@@ -32,6 +32,13 @@ export const HomeScreen = (props) => {
     }
 
     React.useEffect(() => {
+        const unsubscribe = navigation.addListener('focus', () => {
+            initialApp()
+        })
+        return unsubscribe
+    }, [navigation])
+
+    React.useEffect(() => {
         initialApp()
     }, [])
 

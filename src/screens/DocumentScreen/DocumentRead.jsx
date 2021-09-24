@@ -45,6 +45,14 @@ export const DocumentRead = (props) => {
             { icons.edit(40, colors.primary ) }
         </TouchableOpacity>
     )
+
+    React.useEffect(() => {
+        const unsubscribe = navigation.addListener('focus', () => {
+            initialApp()
+        })
+        return unsubscribe
+    }, [navigation])
+
     React.useEffect(() => {
         initialApp()
     }, [])
