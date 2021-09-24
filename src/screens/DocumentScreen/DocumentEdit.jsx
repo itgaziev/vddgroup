@@ -85,14 +85,16 @@ export const DocumentEdit = (props) => {
                 <TouchableOpacity style={ styles.btnIcon } onPress={() => navigation.navigate('DocumentScanner', {
                     title : 'Сканнер товаров',
                     docID : state.document.id,
-                    hidden : true
+                    hidden : false,
+                    type : 'scan'
                 })}>
                     { icons.scan(24, colors.primary )}
                 </TouchableOpacity>
                 <TouchableOpacity style={ styles.btnIcon } onPress={() => navigation.navigate('DocumentSearch', {
                     title : 'Поиск товаров',
                     docID : state.document.id,
-                    hidden : true
+                    hidden : false,
+                    type : 'search'
                 })}>
                     { icons.search(24, colors.primary )}
                 </TouchableOpacity>

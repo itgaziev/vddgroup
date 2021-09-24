@@ -3,7 +3,7 @@ import {View, StyleSheet, Text, TouchableOpacity} from 'react-native'
 import { colors, fonts, gaps, sizes, icons } from '../themes'
 
 export const Header = (props) => {
-    const { options, navigation, route, showRight = true} = props
+    const { options, navigation, route, showRight = true, rightRender = null } = props
     const { title = 'VDD GROUP' } = options
 
     const showScan = () => (
@@ -23,7 +23,7 @@ export const Header = (props) => {
                 <Text style={ styles.title }>{ title }</Text>
             </View>
             <View style={ styles.gaps }>
-                { showRight == true ? showScan() : null }
+                { showRight == true ? showScan() : rightRender }
             </View>
         </View>
     )
@@ -34,15 +34,40 @@ export const HeaderDetail = (props) => {
     const { 
         title = 'Документ', 
         docID = null, 
-        hidden = false 
+        hidden = false,
+        type = ''
     } = route.params
 
-    const rightSide = () => {
-        return (
+    const rightSide = () => (
             <TouchableOpacity onPress={() => navigation.navigate("DocumentSettings", { title : 'Настройки', docID : docID, hidden : true })}>
                 { icons.settings(24, colors.light) }
             </TouchableOpacity> 
-        )
+    )
+
+    const editSide = () => null
+    const scanSide = () => (
+        <TouchableOpacity onPress={() => navigation.navigate("DocumentSearch", { title : 'Поиск товара', docID : docID, hidden : false, type : 'search' })}>
+            { icons.search(24, colors.light) }
+        </TouchableOpacity>        
+    )
+
+    const searchSide = () => (
+        <TouchableOpacity onPress={() => navigation.navigate("DocumentScanner", { title : 'Сканнер товара', docID : docID, hidden : false, type : 'scan' })}>
+            { icons.scan(24, colors.light) }
+        </TouchableOpacity>    
+    )
+    const typeRight = (type) => {
+        switch(type) {
+            case 'read':
+                return rightSide()
+            case 'edit': 
+                return editSide()
+            case 'scan':
+                return scanSide()
+            case 'search':
+                return searchSide()
+            default: return null            
+        }
     }
 
     return (
@@ -56,7 +81,7 @@ export const HeaderDetail = (props) => {
                 <Text style={ styles.title }>{ title }</Text>
             </View>
             <View style={ styles.gaps }>
-                { hidden ? null : rightSide() }
+                { hidden ? null : typeRight(type) }
             </View>           
         </View>
     )

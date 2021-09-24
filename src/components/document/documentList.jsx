@@ -28,7 +28,7 @@ export const DocumentList = (props) => {
             title : title, 
             docID : item.id, 
             access : accessUser, 
-            hidden : accessUser !== 2 })
+            hidden : accessUser !== 2, type : 'read' })
     }
 
     const getAccess = () => {
