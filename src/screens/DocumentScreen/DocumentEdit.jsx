@@ -61,7 +61,7 @@ export const DocumentEdit = (props) => {
             docID : state.document.id,
             data : state.itemlist
         })
-        console.log(rest)
+        //console.log(rest)
         if(rest.result == 'ok') {
             let title = Document.getTitle(state.document.type, state.document.id)
             navigation.navigate("DocumentRead", { title : title, docID : state.document.id })

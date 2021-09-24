@@ -23,6 +23,7 @@ export const auth = dispatch => async (params) => {
             payload = {
                 userID : rest.data.userID,
                 hash : rest.data.hash,
+                level : rest.data.level,
                 username : rest.data.username,
                 stores : rest.data.stores,
                 prices : rest.data.prices,

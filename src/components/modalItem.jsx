@@ -1,5 +1,6 @@
 import React from 'react'
 import {View, Text, TextInput, TouchableOpacity, StyleSheet} from 'react-native'
+import { config } from '../api'
 import { Document } from '../helper'
 import { AppContext } from '../store'
 import { colors, fonts, sizes, width } from '../themes'
@@ -106,16 +107,17 @@ export const ModalItemDocument = (props) => {
             <View style={ styles.row }>
                 <View style={ styles.left }>
                     {
-                        state.stores.map((store, index) => {
+                        state.stores !== null ? state.stores.map((store, index) => {
                             return storeView(store, index)
-                        })
+                        }) : null
                     }
                 </View>
                 <View style={ styles.right }>
                     {
-                        state.prices.map((price, index) => {
+                        state.prices !== null ? state.prices.map((price, index) => {
+                            if(config.price_code == price.price_code && state.level < 1) return null
                             return priceView(price, index)
-                        })
+                        }) : null
                     }
                 </View>
             </View>
@@ -193,6 +195,7 @@ export const ModalItemScanner = (props) => {
                 <View style={ styles.right }>
                     {
                         state.prices !== null ? state.prices.map((price, index) => {
+                            if(config.price_code == price.price_code && state.level < 1) return null
                             return priceView(price, index)
                         }) : null
                     }

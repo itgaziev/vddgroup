@@ -17,13 +17,11 @@ export const ScanScreen = (props) => {
     const [scanned, setScanned] = React.useState(false)
     const [ result, setResult ] = React.useState(null)
     const [ singleProduct , setSingleProduct ] = React.useState(null)
-    const [ items, setItems ] = React.useState(null)
 
     const handleBarCodeScanned = async ({ type, data }) => {
         setScanned(true)
         let rest = await Search.findByBarcode({hash : state.hash, query : data})
         if(rest.result == 'ok') {
-            setItems(rest.data)
             if(rest.data.length === 1) {
                 changeProduct(rest.data[0])
             } else {

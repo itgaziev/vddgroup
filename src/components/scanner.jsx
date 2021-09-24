@@ -1,5 +1,5 @@
 import React from 'react'
-import { View, Text, TouchableOpacity } from 'react-native'
+import { View, Text, TouchableOpacity, Vibration } from 'react-native'
 import { BarCodeScanner } from 'expo-barcode-scanner'
 import { colors, fonts } from '../themes'
 
@@ -14,6 +14,11 @@ export const Scanner = (props) => {
         })()
     }
     
+    const eventFoundBarcode = (e) => {
+        Vibration.vibrate(200)
+        handleBarCodeScanned(e)
+    }
+
     React.useEffect(() => {
         givePermissions()
     }, [])
@@ -30,7 +35,7 @@ export const Scanner = (props) => {
     }
     return (
         <BarCodeScanner 
-            onBarCodeScanned={scanned ? undefined : handleBarCodeScanned} 
+            onBarCodeScanned={scanned ? undefined : eventFoundBarcode} 
             style={ styles.camera } 
         />
     )
