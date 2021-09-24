@@ -3,6 +3,7 @@ import { createNativeStackNavigator } from "@react-navigation/native-stack"
 import { HomeScreen, LoginScreen, StockScreen, RecieptScreen, ScanScreen, OrderScreen } from "./screens"
 import { Header, HeaderDetail } from "./components/header"
 import { DocumentRead, DocumentSettings, DocumentCreate, DocumentEdit, DocumentScanner, DocumentSearch } from "./screens/DocumentScreen"
+import { SearchScreen } from "./screens/SearchScreen"
 
 
 const HomeStack = createNativeStackNavigator()
@@ -81,7 +82,8 @@ export const OrderStackScreen = (props) => {
 export const ScanStackScreen = (props) => {
     return (
         <ScanStack.Navigator>
-            <ScanStack.Screen name="Scan" component={ScanScreen} options={{ header: (props) => <Header {...props} showRight={ false } /> , title : 'Сканирование'}} />
+            <ScanStack.Screen name="Scan" component={ScanScreen} options={{ header: (props) => <Header {...props} showRight={ false } right="scan"/> , title : 'Сканирование'}} />
+            <ScanStack.Screen name="Search" component={SearchScreen} options={{ header: (props) => <Header {...props} showRight={ false } right="search"/> , title : 'Сканирование'}} />
         </ScanStack.Navigator>
     )
 }

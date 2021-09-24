@@ -27,7 +27,6 @@ export const DocumentSearch = (props) => {
     const [query, setQuery] = React.useState(null)
     const [items, setItems] = React.useState([])
     const [waiting, setWaiting] = React.useState(false)
-    const [prevQuery, setPrevQuery] = React.useState(null)
     const [ singleProduct , setSingleProduct ] = React.useState(null)
 
     const handleQuery = (text) => {
@@ -47,7 +46,7 @@ export const DocumentSearch = (props) => {
     const searchItem = async () => {
         if(query === null) return
         setWaiting(true)
-        if(query.length > 3) {
+        if(query.length) {
             let rest = null;
             switch(searchType.type) {
                 case 'code':

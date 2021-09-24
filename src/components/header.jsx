@@ -3,7 +3,7 @@ import {View, StyleSheet, Text, TouchableOpacity} from 'react-native'
 import { colors, fonts, gaps, sizes, icons } from '../themes'
 
 export const Header = (props) => {
-    const { options, navigation, route, showRight = true, rightRender = null } = props
+    const { options, navigation, route, showRight = true, right = null } = props
     const { title = 'VDD GROUP' } = options
 
     const showScan = () => (
@@ -11,6 +11,21 @@ export const Header = (props) => {
             { icons.scan(24, colors.light) }
         </TouchableOpacity>
     )
+    const showSearch = () => (
+        <TouchableOpacity onPress={() => navigation.navigate("Search", { title : 'Поиск товаров' })}>
+            { icons.search(24, colors.light) }
+        </TouchableOpacity>
+    )
+
+    const rightRender = (type) => {
+        switch (type) {
+            case 'search': 
+                return showScan()
+            case 'scan': 
+                return showSearch()
+            default: return null
+        }
+    }
 
     return (
         <View style={ styles.header }>
@@ -23,7 +38,7 @@ export const Header = (props) => {
                 <Text style={ styles.title }>{ title }</Text>
             </View>
             <View style={ styles.gaps }>
-                { showRight == true ? showScan() : rightRender }
+                { showRight == true ? showScan() : rightRender(right) }
             </View>
         </View>
     )
