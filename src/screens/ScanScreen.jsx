@@ -143,7 +143,7 @@ const styles = StyleSheet.create({
         zIndex: 1
     },
     scannerBox : {
-        height: height * .4,
+        height: height * .7,
         backgroundColor: '#000',
         alignItems: 'center',
         overflow : 'hidden'

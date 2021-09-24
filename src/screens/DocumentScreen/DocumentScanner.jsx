@@ -1,6 +1,5 @@
 import React from 'react'
 import {View, Text, TouchableOpacity, StyleSheet, FlatList, Dimensions, TextInput } from 'react-native'
-import { BarCodeScanner } from 'expo-barcode-scanner'
 import ActionSheet from "react-native-actions-sheet"
 import { AppContext } from '../../store'
 import { colors, fonts, GlobalStyle, height, sizes, width } from '../../themes'
@@ -16,18 +15,11 @@ export const DocumentScanner = (props) => {
     const { route, navigation } = props
     const { state, addItemList } = React.useContext(AppContext)
 
-    const [hasPermission, setHasPermission] = React.useState(false)
     const [scanned, setScanned] = React.useState(false)
     const [ result, setResult ] = React.useState(null)
     const [ singleProduct , setSingleProduct ] = React.useState(null)
     const [ items, setItems ] = React.useState(null)
 
-    const givePermissions = () => {
-        (async () => {
-            const { status } = await BarCodeScanner.requestPermissionsAsync()
-            setHasPermission(status === 'granted')
-        })()
-    }
 
     const handleBarCodeScanned = async ({ type, data }) => {
         // console.log(data)
@@ -45,24 +37,7 @@ export const DocumentScanner = (props) => {
         }
     }
 
-    const scanner = () => {
-        if(!hasPermission) {
-            return (
-                <View style={ styles.notaccess}>
-                    <Text style={{ fontSize: 16, fontFamily: fonts.regular, color : colors.cancel }}>Нет доступа к камере</Text>
-                    <TouchableOpacity style={ styles.giveAccessBtn} onPress={() => givePermissions() }>
-                        <Text style={{ color: '#FFF' }}>Запросить разрешение</Text>
-                    </TouchableOpacity>
-                </View>
-            )
-        }
-        return (
-            <BarCodeScanner 
-                onBarCodeScanned={scanned ? undefined : handleBarCodeScanned} 
-                style={ styles.camera } 
-            />
-        )
-    }
+
 
     const clearResult = () => {
         actionSheetRef.current?.hide()
@@ -92,11 +67,6 @@ export const DocumentScanner = (props) => {
         if(result === null) setScanned(false)
     }
 
-
-    
-    React.useEffect(() => {
-        givePermissions()
-    }, [])
 
     return (
         <View style={{ flex: 1, backgroundColor: '#000'}}>
@@ -188,7 +158,7 @@ const styles = StyleSheet.create({
         zIndex: 1
     },
     scannerBox : {
-        height: height * .4,
+        height: height * .7,
         backgroundColor: '#000',
         alignItems: 'center',
         overflow : 'hidden'

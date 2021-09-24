@@ -185,16 +185,16 @@ export const ModalItemScanner = (props) => {
             <View style={ styles.row }>
                 <View style={ styles.left }>
                     {
-                        state.stores.map((store, index) => {
+                        state.stores !== null ? state.stores.map((store, index) => {
                             return storeView(store, index)
-                        })
+                        }) : null
                     }
                 </View>
                 <View style={ styles.right }>
                     {
-                        state.prices.map((price, index) => {
+                        state.prices !== null ? state.prices.map((price, index) => {
                             return priceView(price, index)
-                        })
+                        }) : null
                     }
                 </View>
             </View>
