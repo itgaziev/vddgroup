@@ -62,7 +62,7 @@ export const DoucmentAPI = {
             hash : hash,
             data : data
         }, 'api/v1/document/createDocument')
-        console.log(rest)
+        //console.log(rest)
         return rest
     },
     updateItems : async({hash, userID, docID, data}) => {
@@ -74,9 +74,19 @@ export const DoucmentAPI = {
                 items : data
             }
         }, 'api/v1/document/updateItems')
-        console.log(rest)
+        //console.log(rest)
         return rest
-    }
+    },
+    removeDocument : async({ hash, docID }) => {
+        let rest = await connect({
+            hash : hash,
+            data : {
+                docID : docID,
+            }
+        }, 'api/v1/document/removeDocument')
+        //console.log(rest)
+        return rest
+    },
 }
 
 export const Search = {

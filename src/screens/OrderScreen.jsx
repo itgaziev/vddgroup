@@ -52,12 +52,6 @@ export const OrderScreen = (props) => {
                 >
                     <Text style={ status == '1' ? styles.filterTxtIn : styles.filterTxtOut }>Проведенные</Text>
                 </TouchableOpacity>
-                <TouchableOpacity 
-                    style={ status == '2' ? styles.filterIn : styles.filterOut }
-                    onPress={() => setStatus('2')}
-                >
-                    <Text style={ status == '2' ? styles.filterTxtIn : styles.filterTxtOut }>Архивы</Text>
-                </TouchableOpacity>
             </View>
             <View style={ [GlobalStyle.content, { backgroundColor: '#FFF'}] }>
                 <FlatList
@@ -82,14 +76,14 @@ export const OrderScreen = (props) => {
 const styles = StyleSheet.create({
     filterIn : {
         backgroundColor: colors.primary,
-        width: width * 0.3,
+        width: width * 0.45,
         paddingHorizontal: 5,
         paddingVertical: 10,
         borderRadius: 5
     },
     filterOut : {
         backgroundColor: colors.secondary,
-        width: width * 0.3,
+        width: width * 0.45,
         paddingHorizontal: 5,
         paddingVertical: 10,
         borderRadius: 5

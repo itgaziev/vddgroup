@@ -1,4 +1,5 @@
 import Moment from 'moment'
+import { config } from './api'
 
 export const Document = {
     getNameData : (document, state) => {
@@ -10,9 +11,11 @@ export const Document = {
             status : "Новый",
             username : "Неизвестно",
             storename : "Не определено",
-            totalCount : '2 000',
-            totalPrice : '12 345 руб.'        
+            totalCount : '0',
+            totalPrice : '0 руб.'        
         }
+
+
 
         //TODO : set access name
         if(document.user_id == userID) namedata.access = 'Владелец'
@@ -33,14 +36,30 @@ export const Document = {
         //TODO : set store name
         state.stores.map(store => { if(store.store_code == document.store_code) namedata.storename = store.store_name })
 
+        //TODO : set total 
+        namedata.totalCount = document.items.length
+        let totalPrice = 0;
+        document.items.map(item => {
+            let countScan = 0
+            item.users.map(user => {
+                countScan += parseFloat(user.count)
+            })
+            let price = 0;
+            let priceData = item.prices.find(x => x.price_code === config.price_code);
+            if(priceData) {
+                price = countScan * parseFloat(priceData.price)
+            }
+            totalPrice += price
+        })
 
+        namedata.totalPrice = Document.priceFormat(totalPrice) + ' руб.'
         return namedata
     },
     getStatusData : () => {
         return [
             { id : 0, name : 'Новый' },
             { id : 1, name : 'Проведен' },
-            { id : 2, name : 'В архиве' },
+            //{ id : 2, name : 'В архиве' },
         ]
     },
     getTitle : (type, id) => {

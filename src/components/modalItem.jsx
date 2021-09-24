@@ -66,6 +66,17 @@ export const ModalItemDocument = (props) => {
         setQuantity( newText )
     }
 
+    const getCountScan = () => {
+        let count = 0
+        state.itemlist.map(item => {
+            if(item.product_code == product_code && item.parameter_code === parameter_code) {
+                count = item.count
+            }
+        })
+
+        return count
+    }
+
     const addProductHandle = () => {
         const item = {
             prices : prices,
@@ -109,6 +120,7 @@ export const ModalItemDocument = (props) => {
                 </View>
             </View>
             <View style={ styles.quantity }>
+                <Text style={{ fontSize: sizes.small }}>Сканированно: { getCountScan() }</Text>
                 <TextInput
                     style={ styles.quantityInput }
                     keyboardType='numeric'

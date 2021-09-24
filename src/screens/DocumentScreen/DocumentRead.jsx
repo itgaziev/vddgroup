@@ -5,6 +5,7 @@ import ActionSheet from "react-native-actions-sheet"
 import { DoucmentAPI } from '../../api'
 import { DocumentProductModal, EmptyList, ItemList } from '../../components/document'
 import { Waiting } from '../../components/waiting'
+import { Document } from '../../helper'
 import { AppContext } from '../../store'
 import { colors, GlobalStyle, icons } from '../../themes'
 
@@ -16,14 +17,20 @@ export const DocumentRead = (props) => {
     const { state, setDocumentState } = React.useContext(AppContext)
     const [ isLoaded, setLoaded ] = React.useState(false)
     const [ modalContent, setModalContent ]= React.useState(null)
-
+    const [ total, setTotal ] = React.useState({ price : '0 руб.', count : '0' })
     const initialApp = async () => {
         setLoaded(false)
         let rest = await setDocumentState(state.hash, docID)
         if(rest.result !== 'ok') {
             //TODO : error compile
 
-        } 
+        } else {
+            let namedata = Document.getNameData(rest.data, state)
+            setTotal({
+                price : namedata.totalPrice,
+                count : namedata.totalCount
+            })
+        }
 
         setLoaded(true)
     }
@@ -60,8 +67,8 @@ export const DocumentRead = (props) => {
             <View style={ [GlobalStyle.footer, { height: 80, position: 'relative', justifyContent: 'center', paddingVertical: 15, paddingHorizontal: 15 }] }>
                 { access !== 0 && state.document.status == 0 ? viewEdit() : null }
 
-                <Text style={ styles.text }>Сумма документа: <Text>2 034.00 руб.</Text> </Text>
-                <Text style={ styles.text }>Товаров: <Text>2 023</Text> </Text>
+                <Text style={ styles.text }>Сумма документа: <Text>{ total.price }</Text> </Text>
+                <Text style={ styles.text }>Товаров: <Text>{ total.count }</Text> </Text>
             </View>
             <ActionSheet ref={actionSheetRef}>
                 { modalContent }

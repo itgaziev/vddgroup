@@ -5,9 +5,9 @@ import ActionSheet from "react-native-actions-sheet"
 import { AppContext } from '../../store'
 import { colors, fonts, GlobalStyle, height, sizes, width } from '../../themes'
 import { Search } from '../../api'
-import { EmptyList } from '../../components/document'
 import { SearchItemDocument } from '../../components/searchItem'
 import { ModalItemDocument } from '../../components/modalItem'
+import { EmptyList } from '../../components/document/emptyList'
 
 const actionSheetRef = React.createRef()
 
@@ -37,7 +37,7 @@ export const DocumentScanner = (props) => {
             if(rest.data.length === 1) {
                 changeProduct(rest.data[0])
             } else {
-                setResult(<ContentResult items={ rest.data } close={ clearResult } changeProduct={changeProduct}/>)
+                setResult(<ContentResult items={ rest.data } close={ clearResult } changeProduct={changeProduct} barcode={ data }/>)
             }
         } else {
             setResult(null)
@@ -141,7 +141,7 @@ const ContentResult = (props) => {
                     keyExtractor={ item => item.product_code + item.parameter_code }
                     renderItem={item => <SearchItemDocument { ...item.item } changeProduct={ props.changeProduct }/> }
                     ItemSeparatorComponent={() => <View style={{ height: 1}} /> }
-                    ListEmptyComponent={() =>  <EmptyList /> }
+                    ListEmptyComponent={() =>  <EmptyList text={ `Такого штрих кода нет в базе {${props.barcode}}` }/> }
                 />
             </View>
             <TouchableOpacity style={[

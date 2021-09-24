@@ -69,7 +69,8 @@ export const icons = {
     settings : (size, color) => <Octicons name="settings" size={size} color={color} />,
     refresh : (size, color) => <Ionicons name="refresh" size={size} color={ color } />,
     search : (size, color) => <MaterialIcons name="search" size={size} color={color} />,
-    edit : (size, color) => <Feather name="edit" size={size} color={ color } />
+    edit : (size, color) => <Feather name="edit" size={size} color={ color } />,
+    trash : (size, color) => <Ionicons name="md-trash-bin-sharp" size={size} color={color} />
 }
 
 export const images = {

@@ -7,6 +7,7 @@ import { colors, fonts, GlobalStyle, height, sizes, width } from '../themes'
 import { ModalItemScanner } from '../components/modalItem'
 import { AppContext } from '../store'
 import { SearchItemScanner } from '../components/searchItem'
+import { EmptyList } from '../components/document/emptyList'
 
 const actionSheetRef = React.createRef()
 
@@ -35,7 +36,7 @@ export const ScanScreen = (props) => {
             if(rest.data.length === 1) {
                 changeProduct(rest.data[0])
             } else {
-                setResult(<ContentResult items={ rest.data } close={ clearResult } changeProduct={changeProduct}/>)
+                setResult(<ContentResult items={ rest.data } close={ clearResult } changeProduct={changeProduct} barcode={ data }/>)
             }
         } else {
             setResult(null)
@@ -128,7 +129,7 @@ const ContentResult = (props) => {
                     keyExtractor={ item => item.product_code + item.parameter_code }
                     renderItem={item => <SearchItemScanner { ...item.item } changeProduct={ props.changeProduct }/> }
                     ItemSeparatorComponent={() => <View style={{ height: 1}} /> }
-                    ListEmptyComponent={() =>  <EmptyList /> }
+                    ListEmptyComponent={() =>  <EmptyList text={ `Такого штрих кода нет в базе {${props.barcode}}` } /> }
                 />
             </View>
             <TouchableOpacity style={[

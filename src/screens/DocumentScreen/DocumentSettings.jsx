@@ -1,5 +1,5 @@
 import React from 'react'
-import { Text, View, StyleSheet, FlatList, TouchableOpacity } from 'react-native'
+import { Text, View, StyleSheet, FlatList, TouchableOpacity, Alert } from 'react-native'
 import SelectDropdown from 'react-native-select-dropdown'
 
 import { DoucmentAPI } from '../../api'
@@ -87,6 +87,28 @@ export const DocumentSettings = (props) => {
         </View>
     )
 
+    const aproveModalRemove = () => {
+        Alert.alert(
+            "Удаление документа",
+            "Вы уверены что хотите удалить документ?",
+            [
+              {
+                text: "Отмена",
+                onPress: () => console.log("Cancel Pressed"),
+                style: "cancel"
+              },
+              { text: "Да", onPress: () => removeDocument() }
+            ]
+        );
+    }
+
+    const removeDocument = async() => {
+        let rest = await DoucmentAPI.removeDocument({ hash : state.hash, docID : docID })
+        if(rest.result == 'ok') {
+            navigation.popToTop()
+        }
+    }
+
     React.useEffect(() => {
         initialApp()
     }, [])
@@ -97,8 +119,11 @@ export const DocumentSettings = (props) => {
     return (
         <View style={{ flex: 1 }}>
             <View style={ styles.content }>
-                <View style={ styles.head }>
+                <View style={ [styles.head, { position: 'relative' }] }>
                     <Text style={ styles.title }>{ dataname.title }</Text>
+                    <TouchableOpacity style={ styles.remove } onPress={() => aproveModalRemove() }>
+                        { icons.trash(24, colors.cancel) }
+                    </TouchableOpacity>
                 </View>
 
                 <View style={ styles.label }>
@@ -180,5 +205,13 @@ const styles = StyleSheet.create({
         fontSize: sizes.medium,
         fontFamily: fonts.bold,
         color: colors.secondary
+    },
+    remove : {
+        position: 'absolute',
+        right: 15,
+        top: 0,
+        bottom: 0,
+        alignItems: 'center',
+        justifyContent: 'center'
     }
 })
