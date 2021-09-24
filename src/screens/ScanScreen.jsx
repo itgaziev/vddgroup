@@ -1,6 +1,5 @@
 import React from 'react'
 import {View, Text, TouchableOpacity, StyleSheet, FlatList} from 'react-native'
-import { BarCodeScanner } from 'expo-barcode-scanner'
 import ActionSheet from "react-native-actions-sheet"
 import { Search } from '../api/api'
 import { colors, fonts, GlobalStyle, height, sizes, width } from '../themes'
@@ -8,27 +7,19 @@ import { ModalItemScanner } from '../components/modalItem'
 import { AppContext } from '../store'
 import { SearchItemScanner } from '../components/searchItem'
 import { EmptyList } from '../components/document/emptyList'
+import { Scanner } from '../components/scanner'
 
 const actionSheetRef = React.createRef()
 
 export const ScanScreen = (props) => {
     const { state } = React.useContext(AppContext)
 
-    const [hasPermission, setHasPermission] = React.useState(false)
     const [scanned, setScanned] = React.useState(false)
     const [ result, setResult ] = React.useState(null)
     const [ singleProduct , setSingleProduct ] = React.useState(null)
     const [ items, setItems ] = React.useState(null)
 
-    const givePermissions = () => {
-        (async () => {
-            const { status } = await BarCodeScanner.requestPermissionsAsync()
-            setHasPermission(status === 'granted')
-        })()
-    }
-
     const handleBarCodeScanned = async ({ type, data }) => {
-        // console.log(data)
         setScanned(true)
         let rest = await Search.findByBarcode({hash : state.hash, query : data})
         if(rest.result == 'ok') {
@@ -41,25 +32,6 @@ export const ScanScreen = (props) => {
         } else {
             setResult(null)
         }
-    }
-
-    const scanner = () => {
-        if(!hasPermission) {
-            return (
-                <View style={ styles.notaccess}>
-                    <Text style={{ fontSize: 16, fontFamily: fonts.regular, color : colors.cancel }}>Нет доступа к камере</Text>
-                    <TouchableOpacity style={ styles.giveAccessBtn} onPress={() => givePermissions() }>
-                        <Text style={{ color: '#FFF' }}>Запросить разрешение</Text>
-                    </TouchableOpacity>
-                </View>
-            )
-        }
-        return (
-            <BarCodeScanner 
-                onBarCodeScanned={scanned ? undefined : handleBarCodeScanned} 
-                style={ styles.camera } 
-            />
-        )
     }
     
     const changeProduct = (item) => {
@@ -83,16 +55,12 @@ export const ScanScreen = (props) => {
         </TouchableOpacity>
     )
 
-    React.useEffect(() => {
-        givePermissions()
-    }, [])
-
     return (
         <View style={{ flex: 1, backgroundColor: '#000'}}>
             <View style={ GlobalStyle.header }></View>
             <View style={ GlobalStyle.content }>
                 <View style={ styles.scannerBox }>
-                    { scanner() }
+                    <Scanner handleBarCodeScanned={ handleBarCodeScanned } styles={ styles } scanned={ scanned } />
                 </View>
             </View>
             <View style={ [GlobalStyle.footer, { paddingVertical: 15, paddingHorizontal: 15 } ]}>

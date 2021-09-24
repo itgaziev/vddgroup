@@ -8,6 +8,7 @@ import { Search } from '../../api'
 import { SearchItemDocument } from '../../components/searchItem'
 import { ModalItemDocument } from '../../components/modalItem'
 import { EmptyList } from '../../components/document/emptyList'
+import { Scanner } from '../../components/scanner'
 
 const actionSheetRef = React.createRef()
 
@@ -102,7 +103,7 @@ export const DocumentScanner = (props) => {
             <View style={ GlobalStyle.header }></View>
             <View style={ GlobalStyle.content }>
                 <View style={ styles.scannerBox }>
-                    { scanner() }
+                    <Scanner handleBarCodeScanned={ handleBarCodeScanned } styles={ styles } scanned={ scanned } />
                 </View>
             </View>
             <View style={ GlobalStyle.footer }>
