@@ -1,6 +1,6 @@
 import React from 'react'
 import { View, Text, TouchableOpacity, Vibration, StyleSheet, Image, Animated } from 'react-native'
-import { BarCodeScanner } from 'expo-barcode-scanner'
+import { BarCodeScanner, BarCodeSize } from 'expo-barcode-scanner'
 import { colors, fonts, height, width } from '../themes'
 
 const { useCode, set } = Animated
@@ -56,9 +56,9 @@ export const Scanner = (props) => {
     }
     return (
         <View style={{ alignItems: 'center', justifyContent: 'center' }}>
-            <BarCodeScanner 
+            <BarCodeScanner
                 onBarCodeScanned={scanned ? undefined : eventFoundBarcode} 
-                style={ theme.camera } 
+                style={ [StyleSheet.absoluteFillObject, theme.camera] }             
             />
             <View style={ theme.boxScan }>
                 <Image source={ require('../../assets/box-scan.png') } style={{ width: '100%', resizeMode: 'contain' }}/>
@@ -74,7 +74,7 @@ const theme = StyleSheet.create({
         left: 0,
         right : 0,
         height: height,
-        top: -height * .4,
+        top: 0,
         width: width,
         zIndex: 1
     },
@@ -84,7 +84,7 @@ const theme = StyleSheet.create({
         height: 164,
         left: 271 * .28,
         right: 271 * .28,
-        top: height * .2,
+        top: height * .3,
         zIndex: 2,
         resizeMode: 'contain',
         justifyContent: 'center',
