@@ -111,8 +111,8 @@ const styles = StyleSheet.create({
         marginBottom: 2,
     },
     title : {
-        fontFamily: fonts.bold,
-        fontSize: sizes.big,
+        fontFamily: fonts.regular,
+        fontSize: sizes.medium,
         height: 35,
         overflow: 'hidden'
     },
@@ -127,6 +127,6 @@ const styles = StyleSheet.create({
     text : {
         fontFamily: fonts.regular,
         color: colors.lightDark,
-        fontSize: 14
+        fontSize: sizes.small
     }
 })

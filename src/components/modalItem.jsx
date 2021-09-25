@@ -3,7 +3,7 @@ import {View, Text, TextInput, TouchableOpacity, StyleSheet} from 'react-native'
 import { config } from '../api'
 import { Document } from '../helper'
 import { AppContext } from '../store'
-import { colors, fonts, sizes, width } from '../themes'
+import { colors, fonts, GlobalStyle, sizes, width } from '../themes'
 
 export const ModalItemDocument = (props) => {
     const { 
@@ -34,7 +34,7 @@ export const ModalItemDocument = (props) => {
             if(value.store_code == store.store_code) count = value.count
         })
 
-        return <Text key={index} style={ { fontSize: sizes.small } }>{ store.store_name + ': ' + count + ' ' + product_counter }</Text>
+        return <Text key={index} style={ { fontSize: sizes.small } }>{ store.store_name + ': ' }<Text style={ GlobalStyle.primaryText }>{count + ' ' + product_counter}</Text></Text>
     }
 
     const priceView = (price, index) => {
@@ -43,7 +43,7 @@ export const ModalItemDocument = (props) => {
             if(value.price_code == price.price_code) priceNum = value.price
         })
 
-        return <Text key={index} style={ { fontSize: sizes.small } }>{ price.price_name + ': ' + Document.priceFormat(priceNum) + ' руб.' }</Text>
+        return <Text key={index} style={ { fontSize: sizes.small } }>{ price.price_name + ': ' } <Text style={ GlobalStyle.primaryText }>{ Document.priceFormat(priceNum) + ' руб.' }</Text></Text>
     }
 
     const onChangeQuantity = (text) => {
@@ -128,6 +128,7 @@ export const ModalItemDocument = (props) => {
                     keyboardType='numeric'
                     value={(quantity).toString()}
                     onChangeText={ text => onChangeQuantity(text) }
+                    onSubmitEditing={() => addProductHandle() }
                 />
                 <TouchableOpacity style={ styles.add } onPress={() => addProductHandle() }>
                     <Text style={ styles.addText }>Добавить</Text>
@@ -165,7 +166,7 @@ export const ModalItemScanner = (props) => {
             if(value.store_code == store.store_code) count = value.count
         })
 
-        return <Text key={index} style={ { fontSize: sizes.small } }>{ store.store_name + ': ' + count + ' ' + product_counter }</Text>
+        return <Text key={index} style={ { fontSize: sizes.small } }>{ store.store_name + ': ' }<Text style={ GlobalStyle.primaryText }>{count + ' ' + product_counter}</Text></Text>
     }
 
     const priceView = (price, index) => {
@@ -174,7 +175,7 @@ export const ModalItemScanner = (props) => {
             if(value.price_code == price.price_code) priceNum = value.price
         })
 
-        return <Text key={index} style={ { fontSize: sizes.small } }>{ price.price_name + ': ' + Document.priceFormat(priceNum) + ' руб.' }</Text>
+        return <Text key={index} style={ { fontSize: sizes.small } }>{ price.price_name + ': ' } <Text style={ GlobalStyle.primaryText }>{ Document.priceFormat(priceNum) + ' руб.' }</Text></Text>
     }
 
     return (
@@ -219,8 +220,8 @@ const styles = StyleSheet.create({
     },
     title : {
         textAlign: 'center',
-        fontFamily: fonts.bold,
-        fontSize: sizes.big,
+        fontFamily: fonts.regular,
+        fontSize: sizes.medium,
         height: 45,
         marginTop: 10,
         overflow: 'hidden'

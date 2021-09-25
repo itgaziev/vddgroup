@@ -74,7 +74,7 @@ const styles = StyleSheet.create({
     },
     title : {
         height: 45,
-        fontFamily: fonts.bold,
+        fontFamily: fonts.regular,
         fontSize : sizes.medium,
         textAlign: 'center'
     },

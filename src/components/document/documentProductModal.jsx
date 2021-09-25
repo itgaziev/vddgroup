@@ -144,7 +144,7 @@ const styles = StyleSheet.create({
     },
     title : {
         height: 45,
-        fontFamily: fonts.bold,
+        fontFamily: fonts.regular,
         fontSize : sizes.medium,
         textAlign: 'center',
         marginVertical: 10
@@ -153,7 +153,7 @@ const styles = StyleSheet.create({
         paddingVertical: 10,
     },
     tableTitle: {
-        fontFamily: fonts.bold,
+        fontFamily: fonts.regular,
         fontSize: sizes.medium,
         marginBottom: 10
     },
@@ -167,7 +167,9 @@ const styles = StyleSheet.create({
         borderWidth: 1,
         borderColor: colors.lightDark,
         paddingHorizontal: 10,
-        paddingVertical: 5
+        paddingVertical: 5,
+        fontSize: sizes.small,
+        fontFamily: fonts.regular
     },
     tableBody: {
         flexDirection: 'row',
@@ -177,7 +179,9 @@ const styles = StyleSheet.create({
         borderWidth: 1,
         borderColor: colors.lightDark,
         paddingHorizontal: 10,
-        paddingVertical: 5
+        paddingVertical: 5,
+        fontSize: sizes.small,
+        fontFamily: fonts.regular
     },
     btn : {
         position: 'absolute',
