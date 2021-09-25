@@ -1,4 +1,4 @@
-import React, { useRef } from 'react'
+import React from 'react'
 import {View, StyleSheet, FlatList, TouchableOpacity, Text } from 'react-native'
 import ActionSheet from "react-native-actions-sheet"
 import { DoucmentAPI } from '../../api'
@@ -18,7 +18,7 @@ export const DocumentEdit = (props) => {
     const [editProduct, setEditProduct] = React.useState(null)
     const initialApp = async () => {
         setLoaded(false)
-        //console.log(state.document)
+
         let rest = await setDocumentState(state.hash, route.params.docID)
         let prevItems = []
         rest.data.items.map(item => {
@@ -39,9 +39,9 @@ export const DocumentEdit = (props) => {
                 })
             }
         })
+
         setItemList(prevItems)
         setLoaded(true)
-        //console.log(rest)
     }
 
     const changeProduct = (product) => {

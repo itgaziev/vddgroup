@@ -131,19 +131,9 @@ const styles = StyleSheet.create({
         backgroundColor : colors.primary,
         borderRadius: 5
     },
-    camera : {
-        position : 'absolute',
-        left: 0,
-        right : 0,
-        height: height,
-        top: 0,
-        width: width,
-        zIndex: 1
-    },
     scannerBox : {
         height: height * .7,
         backgroundColor: '#000',
-        alignItems: 'center',
         overflow : 'hidden'
     },
     footerBtn : {

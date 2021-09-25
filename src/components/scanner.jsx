@@ -1,12 +1,33 @@
 import React from 'react'
-import { View, Text, TouchableOpacity, Vibration } from 'react-native'
+import { View, Text, TouchableOpacity, Vibration, StyleSheet, Image, Animated } from 'react-native'
 import { BarCodeScanner } from 'expo-barcode-scanner'
-import { colors, fonts } from '../themes'
+import { colors, fonts, height, width } from '../themes'
+
+const { useCode, set } = Animated
 
 export const Scanner = (props) => {
     const { handleBarCodeScanned, scanned, styles } = props
     const [hasPermission, setHasPermission] = React.useState(false)
+    const animation = React.useRef(new Animated.Value(0)).current;
+    const position = animation.interpolate({
+        inputRange: [0, 1],
+        outputRange: [10, 150],
+    })
+    const downPosition = () => {
+        Animated.timing(animation, {
+            toValue: 1,
+            duration: 2000,
+            useNativeDriver: false
+        }).start(({finished}) => finished ? upPosition() : undefined )
+    }
 
+    const upPosition = () => {
+        Animated.timing(animation, {
+            toValue: 0,
+            duration: 2000,
+            useNativeDriver: false
+        }).start(({finished}) => finished ? downPosition() : undefined )     
+    }
     const givePermissions = () => {
         (async () => {
             const { status } = await BarCodeScanner.requestPermissionsAsync()
@@ -21,8 +42,8 @@ export const Scanner = (props) => {
 
     React.useEffect(() => {
         givePermissions()
+        downPosition()
     }, [])
-
     if(!hasPermission) {
         return (
             <View style={ styles.notaccess}>
@@ -34,9 +55,48 @@ export const Scanner = (props) => {
         )
     }
     return (
-        <BarCodeScanner 
-            onBarCodeScanned={scanned ? undefined : eventFoundBarcode} 
-            style={ styles.camera } 
-        />
+        <View style={{ alignItems: 'center', justifyContent: 'center' }}>
+            <BarCodeScanner 
+                onBarCodeScanned={scanned ? undefined : eventFoundBarcode} 
+                style={ theme.camera } 
+            />
+            <View style={ theme.boxScan }>
+                <Image source={ require('../../assets/box-scan.png') } style={{ width: '100%', resizeMode: 'contain' }}/>
+                <Animated.View style={[theme.lineBar, { top: position }]} />
+            </View>
+        </View>
     )
 }
+
+const theme = StyleSheet.create({
+    camera : {
+        position : 'absolute',
+        left: 0,
+        right : 0,
+        height: height,
+        top: -height * .4,
+        width: width,
+        zIndex: 1
+    },
+    boxScan : {
+        position: 'absolute',
+        width: 271,
+        height: 164,
+        left: 271 * .28,
+        right: 271 * .28,
+        top: height * .2,
+        zIndex: 2,
+        resizeMode: 'contain',
+        justifyContent: 'center',
+        alignItems: 'center'
+    },
+    lineBar : {
+        position: 'absolute',
+        backgroundColor: 'red',
+        borderRadius: 10,
+        left: 10,
+        right: 10,
+        height: 5,
+        top: 164
+    }
+})
