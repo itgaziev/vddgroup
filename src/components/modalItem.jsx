@@ -2,8 +2,7 @@ import React from 'react'
 import {View, Text, TextInput, TouchableOpacity, StyleSheet} from 'react-native'
 import { config } from '../api'
 import { Document } from '../helper'
-import { AppContext } from '../store'
-import { colors, fonts, GlobalStyle, sizes, width } from '../themes'
+import { colors, fonts, GlobalStyle, height, sizes, width } from '../themes'
 
 export const ModalItemDocument = (props) => {
     const { 
@@ -210,6 +209,7 @@ const styles = StyleSheet.create({
     item : {
         paddingVertical: 15,
         paddingHorizontal: 15,
+        height: height * .6,
     },
     row : {
         flexDirection: 'row',
@@ -223,10 +223,11 @@ const styles = StyleSheet.create({
         fontFamily: fonts.regular,
         fontSize: sizes.medium,
         height: 45,
-        marginTop: 10,
+        marginVertical: 30,
         overflow: 'hidden'
     },
     quantity: {
+        flex: 1,
         justifyContent: 'center',
         alignItems: 'center',
         paddingVertical: 15

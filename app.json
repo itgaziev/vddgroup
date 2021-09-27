@@ -5,6 +5,7 @@
     "version": "0.0.1",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
+    "owner": "vdd-group",
     "splash": {
       "image": "./assets/splash.png",
       "resizeMode": "contain",

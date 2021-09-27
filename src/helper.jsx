@@ -67,6 +67,7 @@ export const Document = {
             case 'stock' : return 'Инвентаризация №' + id; break;
             case 'order' : return 'Заказ №' + id; break;
             case 'reciept' : return 'Приходная №' + id; break;
+            case 'print' : return 'Печать №' + id; break;
             default : return 'Неизвестный документ №' + id; break;
         }
     },

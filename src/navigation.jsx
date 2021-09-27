@@ -4,7 +4,7 @@ import { NavigationContainer } from "@react-navigation/native"
 import * as Font from "expo-font"
 
 import { AppContext } from "./store"
-import { HomeStackScreen, LoginStackScreen, OrderStackScreen, RecieptStackScreen, ScanStackScreen, StockStackScreen } from "./stacks"
+import { HomeStackScreen, LoginStackScreen, OrderStackScreen, PrintStackScreen, RecieptStackScreen, ScanStackScreen, StockStackScreen } from "./stacks"
 import { expoFont } from "./themes"
 import { SplashScreen } from "./screens"
 import { DrawerContent } from "./components/drawer"
@@ -45,6 +45,7 @@ const DrawerStackScreen = () => {
             <DrawerStack.Screen name="StockStack" component={StockStackScreen} options={{ title: 'Инвентаризация' }} />
             <DrawerStack.Screen name="RecieptStack" component={RecieptStackScreen} options={{ title: 'Приходная наклодная' }} />
             <DrawerStack.Screen name="OrderStack" component={OrderStackScreen} options={{ title: 'Заказ поставщика' }} />
+            <DrawerStack.Screen name="PrintStack" component={PrintStackScreen} options={{ title: 'Товары на печать' }} />
             <DrawerStack.Screen name="ScanStack" component={ScanStackScreen} options={{ title: 'Сканирование' }} />
         </DrawerStack.Navigator>
     )

@@ -26,11 +26,12 @@ export const UserAPI = {
 }
 
 export const DoucmentAPI = {
-    getDocuments : async({hash, type}) => {
+    getDocuments : async({hash, type, userID = null}) => {
         let rest = await connect({
             hash : hash,
             data : {
-                type : type
+                type : type,
+                userID : userID
             }
         }, 'api/v1/document/getDocuments')
 

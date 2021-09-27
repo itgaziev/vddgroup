@@ -35,6 +35,7 @@ export const SearchScreen = (props) => {
 
     const searchItem = async () => {
         if(query === null) return
+        setItems([])
         setWaiting(true)
         if(query.length) {
             let rest = null;

@@ -6,11 +6,18 @@ export const Header = (props) => {
     const { options, navigation, route, showRight = true, right = null } = props
     const { title = 'VDD GROUP' } = options
 
-    const showScan = () => (
+    const showScanStack = () => (
         <TouchableOpacity onPress={() => navigation.navigate("ScanStack", { title : 'Сканирование' })}>
             { icons.scan(24, colors.light) }
         </TouchableOpacity>
     )
+
+    const showScan = () => (
+        <TouchableOpacity onPress={() => navigation.navigate("Scan", { title : 'Сканирование' })}>
+            { icons.scan(24, colors.light) }
+        </TouchableOpacity>
+    )
+
     const showSearch = () => (
         <TouchableOpacity onPress={() => navigation.navigate("Search", { title : 'Поиск товаров' })}>
             { icons.search(24, colors.light) }
@@ -38,7 +45,7 @@ export const Header = (props) => {
                 <Text style={ styles.title }>{ title }</Text>
             </View>
             <View style={ styles.gaps }>
-                { showRight == true ? showScan() : rightRender(right) }
+                { showRight == true ? showScanStack() : rightRender(right) }
             </View>
         </View>
     )
