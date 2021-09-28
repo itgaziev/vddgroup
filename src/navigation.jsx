@@ -45,7 +45,7 @@ const DrawerStackScreen = () => {
             <DrawerStack.Screen name="StockStack" component={StockStackScreen} options={{ title: 'Инвентаризация' }} />
             <DrawerStack.Screen name="RecieptStack" component={RecieptStackScreen} options={{ title: 'Приходная наклодная' }} />
             <DrawerStack.Screen name="OrderStack" component={OrderStackScreen} options={{ title: 'Заказ поставщика' }} />
-            <DrawerStack.Screen name="PrintStack" component={PrintStackScreen} options={{ title: 'Товары на печать' }} />
+            <DrawerStack.Screen name="PrintStack" component={PrintStackScreen} options={{ title: 'Печать ценников' }} />
             <DrawerStack.Screen name="ScanStack" component={ScanStackScreen} options={{ title: 'Сканирование' }} />
         </DrawerStack.Navigator>
     )

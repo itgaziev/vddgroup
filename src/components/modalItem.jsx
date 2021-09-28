@@ -1,5 +1,5 @@
 import React from 'react'
-import {View, Text, TextInput, TouchableOpacity, StyleSheet} from 'react-native'
+import {View, Text, TextInput, TouchableOpacity, StyleSheet, ScrollView} from 'react-native'
 import { config } from '../api'
 import { Document } from '../helper'
 import { colors, fonts, GlobalStyle, height, sizes, width } from '../themes'
@@ -25,24 +25,6 @@ export const ModalItemDocument = (props) => {
         }
 
         return product_name
-    }
-
-    const storeView = (store, index) => {
-        let count = 0;
-        stock.map(value => {
-            if(value.store_code == store.store_code) count = value.count
-        })
-
-        return <Text key={index} style={ { fontSize: sizes.small } }>{ store.store_name + ': ' }<Text style={ GlobalStyle.primaryText }>{count + ' ' + product_counter}</Text></Text>
-    }
-
-    const priceView = (price, index) => {
-        let priceNum = 0;
-        prices.map(value => {
-            if(value.price_code == price.price_code) priceNum = value.price
-        })
-
-        return <Text key={index} style={ { fontSize: sizes.small } }>{ price.price_name + ': ' } <Text style={ GlobalStyle.primaryText }>{ Document.priceFormat(priceNum) + ' руб.' }</Text></Text>
     }
 
     const onChangeQuantity = (text) => {
@@ -103,23 +85,6 @@ export const ModalItemDocument = (props) => {
                 <Text style={{ fontSize: sizes.small }}>Артикул: { product_sku }</Text>
             </View>
             <Text style={ styles.title }>{ getTitle() }</Text>
-            <View style={ styles.row }>
-                <View style={ styles.left }>
-                    {
-                        state.stores !== null ? state.stores.map((store, index) => {
-                            return storeView(store, index)
-                        }) : null
-                    }
-                </View>
-                <View style={ styles.right }>
-                    {
-                        state.prices !== null ? state.prices.map((price, index) => {
-                            if(config.price_code == price.price_code && state.level < 1) return null
-                            return priceView(price, index)
-                        }) : null
-                    }
-                </View>
-            </View>
             <View style={ styles.quantity }>
                 <Text style={{ fontSize: sizes.small }}>Сканированно: { getCountScan() }</Text>
                 <TextInput
@@ -133,6 +98,10 @@ export const ModalItemDocument = (props) => {
                     <Text style={ styles.addText }>Добавить</Text>
                 </TouchableOpacity>
             </View>
+            <ScrollView style={styles.scrollView}>
+                <TableStore stores={ state.stores } stock={ stock } productCounter={ product_counter } />
+                <TablePrice prices={ state.prices } pricesProduct={ prices } level={ state.level } />
+            </ScrollView>
         </View>
     )
 }
@@ -159,24 +128,6 @@ export const ModalItemScanner = (props) => {
         return product_name
     }
 
-    const storeView = (store, index) => {
-        let count = 0;
-        stock.map(value => {
-            if(value.store_code == store.store_code) count = value.count
-        })
-
-        return <Text key={index} style={ { fontSize: sizes.small } }>{ store.store_name + ': ' }<Text style={ GlobalStyle.primaryText }>{count + ' ' + product_counter}</Text></Text>
-    }
-
-    const priceView = (price, index) => {
-        let priceNum = 0;
-        prices.map(value => {
-            if(value.price_code == price.price_code) priceNum = value.price
-        })
-
-        return <Text key={index} style={ { fontSize: sizes.small } }>{ price.price_name + ': ' } <Text style={ GlobalStyle.primaryText }>{ Document.priceFormat(priceNum) + ' руб.' }</Text></Text>
-    }
-
     return (
         <View style={ styles.item }>
             <View style={ styles.row }>
@@ -184,32 +135,84 @@ export const ModalItemScanner = (props) => {
                 <Text style={{ fontSize: sizes.small }}>Артикул: { product_sku }</Text>
             </View>
             <Text style={ styles.title }>{ getTitle() }</Text>
-            <View style={ styles.row }>
-                <View style={ styles.left }>
-                    {
-                        state.stores !== null ? state.stores.map((store, index) => {
-                            return storeView(store, index)
-                        }) : null
-                    }
+            <ScrollView style={styles.scrollView}>
+                <TableStore stores={ state.stores } stock={ stock } productCounter={ product_counter } />
+                <TablePrice prices={ state.prices } pricesProduct={ prices } level={ state.level } />
+            </ScrollView>
+        </View>
+    )
+}
+
+const TablePrice = (props) => {
+    const { prices, pricesProduct, level} = props 
+
+    if(prices === null) return null
+
+    return (
+        <View style={ styles.table }>
+            <Text style={ styles.tableTitle }>Цены</Text>
+            <View>
+                <View style={ styles.tableHead}>
+                    <Text style={ styles.tableTh }>Категория цен</Text>
+                    <Text style={ styles.tableTh }>Цена</Text>
                 </View>
-                <View style={ styles.right }>
-                    {
-                        state.prices !== null ? state.prices.map((price, index) => {
-                            if(config.price_code == price.price_code && state.level < 1) return null
-                            return priceView(price, index)
-                        }) : null
-                    }
-                </View>
+                {
+                    prices.map((price, index) => {
+                        if(config.price_code == price.price_code && parseInt(level) < 1) return null
+                        let filter = pricesProduct.filter(value => value.price_code == price.price_code)
+                        let priceNum = 0
+                        if(filter.length) priceNum =filter[0].price
+
+                        return (
+                            <View style={ styles.tableBody } key={index}>
+                                <Text style={ styles.tableTd }>{ price.price_name }</Text>
+                                <Text style={ styles.tableTd }>{ Document.priceFormat(priceNum) + ' руб.'  }</Text>
+                            </View>                            
+                        )
+                    })
+                }
             </View>
         </View>
     )
+}
+
+const TableStore = (props) => {
+    const { stores, stock, productCounter } = props 
+
+    if(stores === null) return null
+
+    return (
+        <View style={ styles.table }>
+            <Text style={ styles.tableTitle }>Склады</Text>
+            <View>
+                <View style={ styles.tableHead}>
+                    <Text style={ styles.tableTh }>Имя склада</Text>
+                    <Text style={ styles.tableTh }>Количество</Text>
+                </View>
+                {
+                    stores.map((store, index) => {
+                        let filter = stock.filter(value => value.store_code == store.store_code)
+                        let count = 0
+                        if(filter.length) count = filter[0].count
+
+                        return (
+                            <View style={ styles.tableBody } key={index}>
+                                <Text style={ styles.tableTd }>{ store.store_name }</Text>
+                                <Text style={ styles.tableTd }>{ count + ' ' + productCounter }</Text>
+                            </View>                            
+                        )
+                    })
+                }
+            </View>
+        </View>
+    )    
 }
 
 const styles = StyleSheet.create({
     item : {
         paddingVertical: 15,
         paddingHorizontal: 15,
-        height: height * .6,
+        height: height * .5,
     },
     row : {
         flexDirection: 'row',
@@ -222,12 +225,10 @@ const styles = StyleSheet.create({
         textAlign: 'center',
         fontFamily: fonts.regular,
         fontSize: sizes.medium,
-        height: 45,
-        marginVertical: 30,
+        marginVertical: 15,
         overflow: 'hidden'
     },
     quantity: {
-        flex: 1,
         justifyContent: 'center',
         alignItems: 'center',
         paddingVertical: 15
@@ -257,4 +258,41 @@ const styles = StyleSheet.create({
         fontSize: 18,
         textAlign: 'center'
     },
+    table : {
+        paddingVertical: 10,
+    },
+    tableTitle: {
+        fontFamily: fonts.regular,
+        fontSize: sizes.medium,
+        marginBottom: 10
+    },
+    tableHead: {
+        backgroundColor: colors.primary,
+        flexDirection: 'row'
+    },
+    tableTh : {
+        color: colors.secondary,
+        flex: .5,
+        borderWidth: 1,
+        borderColor: colors.lightDark,
+        paddingHorizontal: 10,
+        paddingVertical: 5,
+        fontSize: sizes.small,
+        fontFamily: fonts.regular
+    },
+    tableBody: {
+        flexDirection: 'row',
+    },
+    tableTd: {
+        flex: .5,
+        borderWidth: 1,
+        borderColor: colors.lightDark,
+        paddingHorizontal: 10,
+        paddingVertical: 5,
+        fontSize: sizes.small,
+        fontFamily: fonts.regular
+    },
+    scrollView : {
+        height: height * 0.2
+    }
 })

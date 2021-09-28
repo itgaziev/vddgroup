@@ -4,7 +4,7 @@ import { StyleSheet, TouchableOpacity, Text, ActivityIndicator, Dimensions } fro
 import { MaterialIcons, Entypo, MaterialCommunityIcons, AntDesign, Ionicons, Octicons, Feather } from '@expo/vector-icons'; 
 
 export const { width, height } = Dimensions.get('screen')
-const sizeDef = height * .02
+const sizeDef = height * .019
 
 export const expoFont = {
     'Lato-Black' : { uri: require('../assets/fonts/Lato-Black.ttf') },

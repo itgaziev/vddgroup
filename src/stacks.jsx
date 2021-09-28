@@ -83,7 +83,7 @@ export const OrderStackScreen = (props) => {
 export const PrintStackScreen = (props) => {
     return (
         <PrintStack.Navigator>
-            <PrintStack.Screen name="Print" component={PrintScreen} options={{ header: (props) => <Header {...props} />, title : 'Товары на печать'}}/>
+            <PrintStack.Screen name="Print" component={PrintScreen} options={{ header: (props) => <Header {...props} />, title : 'Печать ценников'}}/>
             <PrintStack.Screen name="DocumentRead" component={DocumentRead} options={{ header: (props) => <HeaderDetail {...props} /> }}/>
             <PrintStack.Screen name="DocumentEdit" component={DocumentEdit} options={{ header: (props) => <HeaderDetail {...props} /> }}/>
             <PrintStack.Screen name="DocumentCreate" component={DocumentCreate} options={{ header: (props) => <HeaderDetail {...props} /> }}/>
