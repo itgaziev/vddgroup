@@ -64,8 +64,21 @@ export const DocumentEdit = (props) => {
         //console.log(rest)
         if(rest.result == 'ok') {
             let title = Document.getTitle(state.document.type, state.document.id)
-            navigation.navigate("DocumentRead", { title : title, docID : state.document.id })
+            let accessUser = getAccess()
+            navigation.navigate("DocumentRead", { 
+                title : title, 
+                docID : state.document.id, 
+                access : accessUser, 
+                hidden : accessUser !== 2, type : 'read' })
+
+            //navigation.navigate("DocumentRead", { title : title, docID : state.document.id })
         }
+    }
+
+    const getAccess = () => {
+        let prevAccess = JSON.parse(state.document.access)
+        if(state.document.user_id == state.userID) return 2
+        return prevAccess.indexOf(state.userID) !== -1 ? 1 : 0
     }
 
     React.useEffect(() => {

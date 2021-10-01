@@ -73,6 +73,7 @@ export const DocumentCreate = (props) => {
         let rest = await DoucmentAPI.createDocument({hash : state.hash, data : table})
         if(rest.result == 'ok') {
             const { docID } = rest.data
+            //navigation.navigate("DocumentRead", { title : getTitle(docID), docID : docID, hidden : false })
             navigation.popToTop()
         }
     }

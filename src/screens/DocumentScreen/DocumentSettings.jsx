@@ -105,6 +105,7 @@ export const DocumentSettings = (props) => {
     const removeDocument = async() => {
         let rest = await DoucmentAPI.removeDocument({ hash : state.hash, docID : docID })
         if(rest.result == 'ok') {
+            //navigation.navigate("DocumentRead", { title : getTitle(docID), docID : docID })
             navigation.popToTop()
         }
     }
