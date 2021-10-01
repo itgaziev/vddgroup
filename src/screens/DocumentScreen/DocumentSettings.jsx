@@ -133,6 +133,7 @@ export const DocumentSettings = (props) => {
                         data={ Document.getStatusData() }
                         onSelect={(selectedItem, index) => { setStatus(selectedItem.id) }}
                         defaultValueByIndex={ status }
+                        defaultButtonText="Выберите новый статус"
                         buttonTextAfterSelection={(selectedItem, index) => { return selectedItem.name }}
                         rowTextForSelection={(item, index) => { return item.name }}
                         buttonStyle={ [GlobalStyle.dropdown] }

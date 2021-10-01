@@ -1,6 +1,7 @@
 import React from 'react'
 import { View, Text, TouchableOpacity, Vibration, StyleSheet, Image, Animated, Platform } from 'react-native'
-import { BarCodeScanner, BarCodeSize } from 'expo-barcode-scanner'
+import { BarCodeScanner } from 'expo-barcode-scanner'
+import * as ScreenOrientation from 'expo-screen-orientation'
 import { colors, fonts, height, width } from '../themes'
 
 const { useCode, set } = Animated
@@ -64,7 +65,14 @@ export const Scanner = (props) => {
         handleBarCodeScanned(e)
     }
 
+    const lockScreen = async() => {
+        // const orient = await ScreenOrientation.getOrientationAsync()
+        // console.log(orient)
+        await ScreenOrientation.lockAsync(ScreenOrientation.OrientationLock.PORTRAIT_UP)
+    }
+
     React.useEffect(() => {
+        lockScreen()
         givePermissions()
         downPosition()
     }, [])

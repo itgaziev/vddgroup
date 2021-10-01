@@ -29,7 +29,8 @@
     "react-native-screens": "~3.4.0",
     "react-native-select-dropdown": "^1.1.0",
     "react-native-web": "~0.13.12",
-    "expo-camera": "~11.2.2"
+    "expo-camera": "~11.2.2",
+    "expo-screen-orientation": "~3.2.1"
   },
   "devDependencies": {
     "@babel/core": "^7.9.0",
