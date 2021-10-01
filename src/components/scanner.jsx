@@ -1,9 +1,33 @@
 import React from 'react'
-import { View, Text, TouchableOpacity, Vibration, StyleSheet, Image, Animated } from 'react-native'
+import { View, Text, TouchableOpacity, Vibration, StyleSheet, Image, Animated, Platform } from 'react-native'
 import { BarCodeScanner, BarCodeSize } from 'expo-barcode-scanner'
 import { colors, fonts, height, width } from '../themes'
 
 const { useCode, set } = Animated
+
+const platform = {
+    ios : {
+        lineHeight : 150 / 1.5,
+        width: 271 / 1.5,
+        height: 164 / 1.5,
+        top: 164 / 1.5,
+        left : (271 * 1.5) * .28,
+        right: (271 * 1.5) * .28,
+        posTop : height * .4
+    },
+    android : {
+        lineHeight : 150,
+        width: 271,
+        height: 164,
+        top: 164,
+        left : 271 * .28,
+        right: 271 * .28,
+        posTop : height * .3
+    }
+}
+
+const config = Platform.OS === 'ios' ? platform.ios : platform.android
+
 
 export const Scanner = (props) => {
     const { handleBarCodeScanned, scanned, styles } = props
@@ -11,7 +35,7 @@ export const Scanner = (props) => {
     const animation = React.useRef(new Animated.Value(0)).current;
     const position = animation.interpolate({
         inputRange: [0, 1],
-        outputRange: [10, 150],
+        outputRange: [10, config.lineHeight],
     })
     const downPosition = () => {
         Animated.timing(animation, {
@@ -80,11 +104,11 @@ const theme = StyleSheet.create({
     },
     boxScan : {
         position: 'absolute',
-        width: 271,
-        height: 164,
-        left: 271 * .28,
-        right: 271 * .28,
-        top: height * .3,
+        width: config.width,
+        height: config.height,
+        left: config.left,
+        right: config.right,
+        top: config.posTop,
         zIndex: 2,
         resizeMode: 'contain',
         justifyContent: 'center',
@@ -97,6 +121,6 @@ const theme = StyleSheet.create({
         left: 10,
         right: 10,
         height: 5,
-        top: 164
+        top: config.top
     }
 })
