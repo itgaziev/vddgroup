@@ -18,7 +18,7 @@ export const ArchiveScreen = (props) => {
         setLoaded(false)
 
         //TODO : Load documents
-        let rest = await DoucmentAPI.getDocuments({ hash : state.hash, type : 'archive' })
+        let rest = await DoucmentAPI.getDocuments({ hash : state.hash, type : 'archive', userID : state.userID })
         if(rest.result == 'ok') {
             if(rest.data.length) {
                 setDocuments(rest.data)
