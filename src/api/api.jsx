@@ -78,6 +78,18 @@ export const DoucmentAPI = {
         //console.log(rest)
         return rest
     },
+    removeItem : async({product_code, parameter_code, docID, hash}) => {
+        let rest = await connect({
+            hash : hash,
+            data : {
+                docID : docID,
+                product_code : product_code,
+                parameter_code : parameter_code
+            }
+        }, 'api/v1/document/removeItem')
+
+        return rest
+    },
     removeDocument : async({ hash, docID }) => {
         let rest = await connect({
             hash : hash,

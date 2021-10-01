@@ -13,7 +13,8 @@ export const DocumentProductModal = (props) => {
         parameter_value,
         parameter_code,
         users,
-        access
+        access,
+        remove
     } = props
     const { state } = React.useContext(AppContext)
 
@@ -29,7 +30,7 @@ export const DocumentProductModal = (props) => {
     }
 
     const removeView = () => (
-        <TouchableOpacity style={ styles.btn }>
+        <TouchableOpacity style={ styles.btn } onPress={() => remove() }>
             <Text style={ styles.btnTxt}>Удалить товар</Text>
         </TouchableOpacity>
     )
@@ -77,7 +78,7 @@ export const DocumentProductEditModal = (props) => {
         saveProduct
     } = props
     const { state } = React.useContext(AppContext)
-    const [quantity, setQuantity] = React.useState(count)
+    const [quantity, setQuantity] = React.useState(count + '')
 
     const getTitle = () => (parameter_value == null) ? product_name : product_name + ' Хар(' + parameter_value +')'
 

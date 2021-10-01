@@ -36,8 +36,22 @@ export const DocumentRead = (props) => {
     }
 
     const changeProduct = (product) => {
-        setModalContent( <DocumentProductModal {...product} access={ access } /> )
+        setModalContent( <DocumentProductModal {...product} access={ access } remove={() => removeItem(product)}/> )
         actionSheetRef.current?.setModalVisible()
+    }
+
+    const removeItem = async({ product_code, parameter_code}) => {
+        actionSheetRef.current?.hide()
+        setModalContent(null)
+        setLoaded(false)
+
+        let rest = await DoucmentAPI.removeItem({
+            product_code : product_code,
+            parameter_code : parameter_code,
+            docID : docID,
+            hash : state.hash
+        })
+        initialApp()
     }
 
     const viewEdit = () => (
@@ -46,10 +60,11 @@ export const DocumentRead = (props) => {
         </TouchableOpacity>
     )
 
+    const unsubscribe = navigation.addListener('focus', () => {
+        initialApp()
+    })
+
     React.useEffect(() => {
-        const unsubscribe = navigation.addListener('focus', () => {
-            initialApp()
-        })
         return unsubscribe
     }, [navigation])
 
