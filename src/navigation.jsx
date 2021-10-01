@@ -4,7 +4,7 @@ import { NavigationContainer } from "@react-navigation/native"
 import * as Font from "expo-font"
 
 import { AppContext } from "./store"
-import { HomeStackScreen, LoginStackScreen, OrderStackScreen, PrintStackScreen, RecieptStackScreen, ScanStackScreen, StockStackScreen } from "./stacks"
+import { ArchiveStackScreen, HomeStackScreen, LoginStackScreen, OrderStackScreen, Print2StackScreen, PrintStackScreen, RecieptStackScreen, ScanStackScreen, StockStackScreen } from "./stacks"
 import { expoFont } from "./themes"
 import { SplashScreen } from "./screens"
 import { DrawerContent } from "./components/drawer"
@@ -45,8 +45,10 @@ const DrawerStackScreen = () => {
             <DrawerStack.Screen name="StockStack" component={StockStackScreen} options={{ title: 'Инвентаризация' }} />
             <DrawerStack.Screen name="RecieptStack" component={RecieptStackScreen} options={{ title: 'Приходная наклодная' }} />
             <DrawerStack.Screen name="OrderStack" component={OrderStackScreen} options={{ title: 'Заказ поставщика' }} />
-            <DrawerStack.Screen name="PrintStack" component={PrintStackScreen} options={{ title: 'Печать ценников' }} />
+            <DrawerStack.Screen name="PrintStack" component={PrintStackScreen} options={{ title: 'Печать этикеток' }} />
+            <DrawerStack.Screen name="Print2Stack" component={Print2StackScreen} options={{ title: 'Печать цеников' }} />
             <DrawerStack.Screen name="ScanStack" component={ScanStackScreen} options={{ title: 'Сканирование' }} />
+            <DrawerStack.Screen name="ArchiveStack" component={ArchiveStackScreen} options={{ title: 'Архивы' }} />
         </DrawerStack.Navigator>
     )
 }
