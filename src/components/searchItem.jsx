@@ -12,23 +12,12 @@ export const SearchItemDocument = (props) => {
         parameter_value,
         parameter_code,
         stock,
+        scan,
         product_code,
         product_sku,
         product_counter,
         changeProduct
     } = props
-
-
-    const getCountScan = () => {
-        let count = 0
-        state.itemlist.map(item => {
-            if(item.product_code == product_code && item.parameter_code === parameter_code) {
-                count = item.count
-            }
-        })
-
-        return count
-    }
 
     const getStoreCount = () => {
         const { store_code } = state.document
@@ -51,7 +40,7 @@ export const SearchItemDocument = (props) => {
             <View style={ styles.row }>
                 <View style={ styles.left }>
                     <Text style={ styles.text }>На складе: { getStoreCount() } { product_counter }</Text>
-                    <Text style={ styles.text }>Сканированно: { getCountScan() } { product_counter }</Text>
+                    <Text style={ styles.text }>Сканированно: { scan } { product_counter }</Text>
                 </View>
                 <View style={ styles.right }>
                     <Text style={ styles.text }>Артикул: { product_sku }</Text>

@@ -37,22 +37,22 @@ export const Document = {
         state.stores.map(store => { if(store.store_code == document.store_code) namedata.storename = store.store_name })
 
         //TODO : set total 
-        namedata.totalCount = document.items.length
-        let totalPrice = 0;
-        document.items.map(item => {
-            let countScan = 0
-            item.users.map(user => {
-                countScan += parseFloat(user.count)
-            })
-            let price = 0;
-            let priceData = item.prices.find(x => x.price_code === config.price_code);
-            if(priceData) {
-                price = countScan * parseFloat(priceData.price)
-            }
-            totalPrice += price
-        })
+        // namedata.totalCount = document.items.length
+        // let totalPrice = 0;
+        // document.items.map(item => {
+        //     let countScan = 0
+        //     item.users.map(user => {
+        //         countScan += parseFloat(user.count)
+        //     })
+        //     let price = 0;
+        //     let priceData = item.prices.find(x => x.price_code === config.price_code);
+        //     if(priceData) {
+        //         price = countScan * parseFloat(priceData.price)
+        //     }
+        //     totalPrice += price
+        // })
 
-        namedata.totalPrice = Document.priceFormat(totalPrice) + ' руб.'
+        // namedata.totalPrice = Document.priceFormat(totalPrice) + ' руб.'
         return namedata
     },
     getStatusData : () => {

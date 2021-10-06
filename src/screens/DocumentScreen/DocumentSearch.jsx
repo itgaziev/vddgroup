@@ -3,7 +3,7 @@ import { View, Text, StyleSheet, TextInput, FlatList } from 'react-native'
 import SelectDropdown from 'react-native-select-dropdown'
 import ActionSheet from "react-native-actions-sheet"
 
-import { Search } from '../../api'
+import { DoucmentAPI, Search } from '../../api'
 import { EmptyList } from '../../components/document'
 import { SearchItemDocument } from '../../components/searchItem'
 import { AppContext } from '../../store'
@@ -15,7 +15,7 @@ import { ModalItemDocument } from '../../components/modalItem'
 const actionSheetRef = React.createRef()
 
 export const DocumentSearch = (props) => {
-    const { state, addItemList } = React.useContext(AppContext)
+    const { state } = React.useContext(AppContext)
     const typeSearch = [
         { type : 'code', name : 'По коду'},
         { type : 'sku', name : 'По артикулу'},
@@ -38,9 +38,13 @@ export const DocumentSearch = (props) => {
         actionSheetRef.current?.show()
     }
     
-    const addProduct = (product) => {
-        addItemList(product, state)
-        actionSheetRef.current?.hide()
+    const addProduct = async(product) => {
+        let rest = await DoucmentAPI.addItem(product)
+        if(rest.result == 'ok') {
+            actionSheetRef.current?.hide()
+        } else {
+            alert(rest.message)
+        }
     }
 
     const searchItem = async () => {
@@ -50,16 +54,16 @@ export const DocumentSearch = (props) => {
             let rest = null;
             switch(searchType.type) {
                 case 'code':
-                    rest = await Search.findByCode({hash : state.hash, query : query })
+                    rest = await Search.findByCode({hash : state.hash, query : query, docID: state.document.id })
                     break;
                 case 'sku':
-                    rest = await Search.findBySku({hash : state.hash, query : query })
+                    rest = await Search.findBySku({hash : state.hash, query : query, docID: state.document.id })
                     break;
                 case 'name':
-                    rest = await Search.findByName({hash : state.hash, query : query })
+                    rest = await Search.findByName({hash : state.hash, query : query, docID: state.document.id })
                     break;
                 default:
-                    rest = await Search.findByBarcode({hash : state.hash, query : query })
+                    rest = await Search.findByBarcode({hash : state.hash, query : query, docID: state.document.id })
                     break;
             }
             if(rest !== null) {

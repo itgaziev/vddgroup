@@ -14,6 +14,7 @@ export const ModalItemDocument = (props) => {
         product_sku,
         product_counter,
         prices,
+        scan,
         addProduct,
         state
     } = props
@@ -49,28 +50,32 @@ export const ModalItemDocument = (props) => {
     }
 
     const getCountScan = () => {
-        let count = 0
-        state.itemlist.map(item => {
-            if(item.product_code == product_code && item.parameter_code === parameter_code) {
-                count = item.count
-            }
-        })
+        let count = scan
+        // state.itemlist.map(item => {
+        //     if(item.product_code == product_code && item.parameter_code === parameter_code) {
+        //         count = item.count
+        //     }
+        // })
 
         return count
     }
 
     const addProductHandle = () => {
+        let price_store = 0;
+
+        prices.map(item => {
+            if(item.price_code === config.price_code) {
+                price_store = parseFloat(item.price)
+            }
+        })
+
         const item = {
-            prices : prices,
-            stock : stock,
+            hash : state.hash,
+            docID : state.document.id,
             product_code : product_code,
             parameter_code : parameter_code,
-            parameter_value : parameter_value,
-            product_sku : product_sku,
-            product_counter : product_counter,
-            product_name : product_name,
-            count : parseFloat(quantity),
-            price : price
+            count : parseFloat(quantity) + parseFloat(scan),
+            price : price_store
         }
 
         addProduct(item)
@@ -143,7 +148,7 @@ export const ModalItemScanner = (props) => {
     )
 }
 
-const TablePrice = (props) => {
+export const TablePrice = (props) => {
     const { prices, pricesProduct, level} = props 
 
     if(prices === null) return null
@@ -176,7 +181,7 @@ const TablePrice = (props) => {
     )
 }
 
-const TableStore = (props) => {
+export const TableStore = (props) => {
     const { stores, stock, productCounter } = props 
 
     if(stores === null) return null

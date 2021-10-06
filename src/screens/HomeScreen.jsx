@@ -5,6 +5,7 @@ import { DocumentList, EmptyList } from "../components/document"
 import { Waiting } from "../components/waiting"
 import { AppContext } from "../store"
 import { colors, fonts, GlobalStyle, sizes, width } from "../themes"
+import { ToggleButton } from "../vddgroup/component/ToggleButton"
 
 export const HomeScreen = (props) => {
     const { route, navigation } = props
@@ -47,18 +48,14 @@ export const HomeScreen = (props) => {
     return (
         <View style={{ flex : 1 }}>
             <View style={ [GlobalStyle.header, { flexDirection: 'row', justifyContent: 'space-around', alignItems: 'center'} ]}>
-                <TouchableOpacity 
-                    style={ status == '0' ? styles.filterIn : styles.filterOut }
-                    onPress={() => setStatus('0')}
-                >
-                    <Text style={ status == '0' ? styles.filterTxtIn : styles.filterTxtOut }>Новые</Text>
-                </TouchableOpacity>
-                <TouchableOpacity 
-                    style={ status == '1' ? styles.filterIn : styles.filterOut }
-                    onPress={() => setStatus('1')}
-                >
-                    <Text style={ status == '1' ? styles.filterTxtIn : styles.filterTxtOut }>Проведенные</Text>
-                </TouchableOpacity>
+                <ToggleButton
+                    onHandler={ setStatus }
+                    dataToggle={[
+                        { id : '0', name : 'Новые'},
+                        { id : '1', name : 'Проведенные'}
+                    ]}
+                    defaultToggle="0"
+                />
             </View>
             <View style={ [GlobalStyle.content, { backgroundColor: '#FFF'}] }>
                 <FlatList

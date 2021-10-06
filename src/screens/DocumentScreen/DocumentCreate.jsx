@@ -35,24 +35,6 @@ export const DocumentCreate = (props) => {
         }
     }
 
-    const addAccess = () => {
-        let prevAccess = [];
-        state.users.map(user => {
-            if(state.userID !== user.id) {
-                prevAccess.push({
-                    id : user.id,
-                    name : user.name,
-                    access : 0
-                })
-            }
-        })
-
-        setAccess(prevAccess)
-    }
-    const toggleAccess = (userID) => {
-        setAccess(access.map(item => (item.id == userID ? Object.assign(item, { access : item.access ? 0 : 1}) : item)))
-    }
-
     const createDocument = async () => {
         if(store === null) return false
         const { type } = route.params
@@ -69,7 +51,6 @@ export const DocumentCreate = (props) => {
             status : 0,
         }
 
-        console.log(table)
         let rest = await DoucmentAPI.createDocument({hash : state.hash, data : table})
         if(rest.result == 'ok') {
             const { docID } = rest.data
@@ -78,19 +59,7 @@ export const DocumentCreate = (props) => {
         }
     }
     
-    const accessUser = () => (
-        <View style={ styles.label }>
-            <Text style={ styles.labelTitle }>Доступ: </Text>
-            <FlatList
-                data={access}
-                keyExtractor={ item => item.id}
-                renderItem={(item, index) => <UserItem item={item.item} index={index} handle={toggleAccess} /> }
-            />
-        </View>        
-    )
-    
     React.useEffect(() => {
-        addAccess()
         setStore(state.stores[0])
         setTimeout(() => setLoaded(true), 600)
     }, [])
@@ -118,8 +87,6 @@ export const DocumentCreate = (props) => {
                         renderDropdownIcon={() => icons.down(18, colors.primary ) }
                     />
                 </View>
-                { route.params.type == 'stock' ? accessUser() : null }
-
 
                 <TouchableOpacity style={ styles.save } onPress={() => createDocument() }>
                     <Text style={ styles.saveText }>Создать</Text>
