@@ -25,7 +25,6 @@ export const DocumentProductScreen = (props) => {
         setData(rest.data)
         setQuantity((rest.data.count).toString())
         setLoaded(true)
-        console.log(itemID)
     }
 
     const onChangeQuantity = (text) => {
@@ -81,8 +80,16 @@ export const DocumentProductScreen = (props) => {
 
         navigation.goBack()
     }
+    
+    React.useEffect(() => {
+        return () => {
+            setData([])
+            setQuantity('0')
+        };
+    }, []);
 
     React.useEffect(() => {
+        console.log('init')
         initialApp()
     }, [])
 

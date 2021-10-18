@@ -45,7 +45,7 @@ export const ItemListOptimizate = (props) => {
     const getTitle = () => (item.parameter_value == null) ? item.product_name : item.product_name + ' Хар(' + item.parameter_value +')'
 
     return (
-        <TouchableOpacity style={ styles.box } onPress={ () => navigation.navigate("DocumentProductScreen", { title : 'Просморт товара', itemID : item.id }) }>
+        <TouchableOpacity style={ styles.box } onPress={ () => navigation.navigate("DocumentProductScreen", { title : 'Просмотор товара', itemID : item.id }) }>
             <Text style={ styles.title }>{ getTitle() }</Text>
             <View style={ styles.row }>
                 <View style={ styles.left }>

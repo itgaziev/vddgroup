@@ -158,13 +158,13 @@ export const DocumentRead = (props) => {
         };
     }, []);
 
-    React.useEffect(() => {
-        return unsubscribe
-    }, [navigation])
-
     // React.useEffect(() => {
-    //     initialApp()
-    // }, [])
+    //     return unsubscribe
+    // }, [navigation])
+
+    React.useEffect(() => {
+        initialApp()
+    }, [])
 
     if(!isLoaded) return <Waiting />
 
