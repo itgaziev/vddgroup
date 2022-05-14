@@ -5,7 +5,7 @@ import { DocumentList, EmptyList } from "../components/document"
 import { Waiting } from "../components/waiting"
 import { AppContext } from "../store"
 import { colors, fonts, GlobalStyle, sizes, width } from "../themes"
-import { ToggleButton } from "../vddgroup/component/ToggleButton"
+import { ToggleButton } from '../vddgroup/component/ToggleButton'
 
 export const HomeScreen = (props) => {
     const { route, navigation } = props

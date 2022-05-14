@@ -66,9 +66,13 @@ export const DocumentProductScreen = (props) => {
 
         let rest = await DoucmentAPI.setItem(item)
 
-        //console.log(rest)
-
-        navigation.goBack()
+        setTimeout(() => {
+            if(rest.result == 'ok') {
+                navigation.goBack()
+            } else {
+                alert(rest.message);
+            }
+        }, 1000)
     }
 
     const removeItem = async() => {
@@ -76,9 +80,13 @@ export const DocumentProductScreen = (props) => {
             itemID: itemID,
             hash : state.hash
         })
-        //console.log(rest)
-
-        navigation.goBack()
+        setTimeout(() => {
+            if(rest.result == 'ok') {
+                navigation.goBack()
+            } else {
+                alert(rest.message);
+            }
+        }, 1000)
     }
     
     React.useEffect(() => {

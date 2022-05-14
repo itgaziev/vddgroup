@@ -43,9 +43,13 @@ export const ItemListOptimizate = (props) => {
     const { state } = React.useContext(AppContext)
 
     const getTitle = () => (item.parameter_value == null) ? item.product_name : item.product_name + ' Хар(' + item.parameter_value +')'
+    const openDetail = () => {
+        console.log('press')
+        navigation.navigate("DocumentProductScreen", { title : 'Просмотор товара', itemID : item.id })
+    }
 
     return (
-        <TouchableOpacity style={ styles.box } onPress={ () => navigation.navigate("DocumentProductScreen", { title : 'Просмотор товара', itemID : item.id }) }>
+        <TouchableOpacity style={ styles.box } onPress={ () =>  openDetail() }>
             <Text style={ styles.title }>{ getTitle() }</Text>
             <View style={ styles.row }>
                 <View style={ styles.left }>

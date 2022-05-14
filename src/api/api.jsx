@@ -171,7 +171,7 @@ export const Search = {
                 docID : docID
             }
         }, 'api/v1/search/findByCode')
-        console.log(rest)
+        //console.log(rest)
         return rest
     },
     findBySku : async({hash, query, docID = null}) => {

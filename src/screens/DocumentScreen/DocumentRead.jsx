@@ -10,6 +10,7 @@ import { AppContext } from '../../store'
 import { colors, GlobalStyle, icons } from '../../themes'
 
 const actionSheetRef = React.createRef()
+const ini = { i : 0 }
 
 export const DocumentRead = (props) => {
     const { route, navigation } = props
@@ -24,15 +25,11 @@ export const DocumentRead = (props) => {
     const [loadItem, setLoadItem] = React.useState(false)
 
     const initialApp = async () => {
-        setItems([])
-        setEnd(false)
-        setLoadItem(false)
         setLoaded(false)
         let rest = await setDocumentState(state.hash, docID)
         if(rest.result !== 'ok') {
             //TODO : error compile
 
-            setLoaded(true)
         } else {
             setTotal({
                 price : rest.data.totalPrice,
@@ -40,81 +37,11 @@ export const DocumentRead = (props) => {
             })
             setItems(rest.data.items)
             //lazyLoadReset()
-            setLoaded(true)
         }
+        setLoaded(true)
+
     }
 
-
-    const changeProduct = (product) => {
-        setModalContent( <DocumentProductModal {...product} access={ access } remove={() => removeItem(product)}/> )
-        actionSheetRef.current?.setModalVisible()
-    }
-
-    const removeItem = async({ product_code, parameter_code}) => {
-        actionSheetRef.current?.hide()
-        setModalContent(null)
-        setLoaded(false)
-
-        let rest = await DoucmentAPI.removeItem({
-            product_code : product_code,
-            parameter_code : parameter_code,
-            docID : docID,
-            hash : state.hash
-        })
-        initialApp()
-    }
-
-    const unsubscribe = navigation.addListener('focus', () => {
-        initialApp()
-    })
-
-    const lazyLoadReset = async() => {
-        if(!loadItem) {
-            setLoadItem(true)
-            let nextPage = 0
-            let rest = await DoucmentAPI.loadItems({
-                hash : state.hash,
-                docID : docID,
-                page : nextPage
-            })
-            console.log(rest.message)
-            if(rest.data !== undefined) {
-                if(rest.data.length) {
-                    setItems(rest.data)
-                } else {
-                    setEnd(true)
-                }
-            }
-            setPage(nextPage)
-            setLoadItem(false)
-        }
-    }
-
-    const lazyLoad = async() => {
-        //console.log(items.length)
-        if(!end && !loadItem) {
-            setLoadItem(true)
-            let nextPage = parseInt(page) + 1
-            setPage(nextPage)
-            //console.log(nextPage)
-            let rest = await DoucmentAPI.loadItems({
-                hash : state.hash,
-                docID : docID,
-                page : nextPage
-            })
-            console.log(rest.message)
-
-            if(rest.data !== undefined) {
-                if(rest.data.length) {
-                    setItems(items.concat(rest.data))
-                } else {
-                    setEnd(true)
-                }
-
-            }
-            setLoadItem(false)
-        }
-    }
 
     const header = () => (
         <View style={ [GlobalStyle.header, { 
@@ -149,25 +76,21 @@ export const DocumentRead = (props) => {
         </View>
     )
 
-    React.useEffect(() => {
-        return () => {
-            setItems([])
-            setEnd(false)
-            setLoadItem(false)
-            setLoaded(false)
-        };
-    }, []);
 
-    // React.useEffect(() => {
-    //     return unsubscribe
-    // }, [navigation])
+    React.useEffect(() => {
+        const unsubscribe = navigation.addListener('focus', () => {
+            initialApp()
+        })
+        return unsubscribe
+    }, [navigation])
 
     React.useEffect(() => {
         initialApp()
     }, [])
 
     if(!isLoaded) return <Waiting />
-
+    ini.i = ini.i + 1
+    console.log('render ' +  ini.i)
     return (
         <View style={{ flex : 1 }}>
             { access !== 0 && state.document.status == 0 ? header() : null }
@@ -176,11 +99,10 @@ export const DocumentRead = (props) => {
                 <FlatList
                     data={ items }
                     keyExtractor={ item => (item.id).toString() }
-                    renderItem={(item, index) => <ItemListOptimizate index={index} item={ item.item } {...props} storeCode={ state.document.store_code } changeProduct={ changeProduct } /> }
+                    renderItem={(item, index) => <ItemListOptimizate index={index} item={ item.item } {...props} storeCode={ state.document.store_code } /> }
                     ItemSeparatorComponent={() => <View style={{ height: 1}} /> }
                     ListEmptyComponent={() =>  <EmptyList /> }       
                     refreshing={ !isLoaded }
-                    onRefresh={ initialApp }
                 />
             </View>
             <View style={ [GlobalStyle.footer, { height: 80, position: 'relative', justifyContent: 'center', paddingVertical: 15, paddingHorizontal: 15 }] }>

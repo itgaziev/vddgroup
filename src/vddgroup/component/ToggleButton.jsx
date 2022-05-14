@@ -31,7 +31,6 @@ export const ToggleButton = (props) => {
             }
         </>
     )
-
 }
 
 const styles = StyleSheet.create({
