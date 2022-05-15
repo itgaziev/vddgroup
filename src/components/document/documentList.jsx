@@ -45,12 +45,11 @@ export const DocumentList = (props) => {
             <View style={ styles.content }>
                 <Text style={ styles.name }>Дата документа: { date }</Text>
                 <Text style={ styles.name }>Склад: { storename }</Text>
-                <Text style={ styles.name }>Товаров: { totalCount }</Text>
-                <Text style={ styles.name }>Сумма: { totalPrice }</Text>
+                <Text style={ styles.name }>Товаров: { item.totalCount }</Text>
+                <Text style={ styles.name }>Сумма: { item.totalPrice }</Text>
                 <Text style={ styles.name }>Владелец: { username }</Text>
             </View>
             <View style={ styles.row }>
-                <Text style={ styles.name }>Доступ: <Text style={ styles.value }>{ access }</Text></Text>
                 <Text style={ styles.name }>Статус: <Text style={ styles.value }>{ status }</Text></Text>
             </View>
         </TouchableOpacity>

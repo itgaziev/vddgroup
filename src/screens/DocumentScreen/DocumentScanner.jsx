@@ -3,7 +3,7 @@ import {View, Text, TouchableOpacity, StyleSheet, FlatList, Dimensions, TextInpu
 import ActionSheet from "react-native-actions-sheet"
 import { AppContext } from '../../store'
 import { colors, fonts, GlobalStyle, height, sizes, width } from '../../themes'
-import { Search } from '../../api'
+import { DoucmentAPI, Search } from '../../api'
 import { SearchItemDocument } from '../../components/searchItem'
 import { ModalItemDocument } from '../../components/modalItem'
 import { EmptyList } from '../../components/document/emptyList'
@@ -24,7 +24,7 @@ export const DocumentScanner = (props) => {
     const handleBarCodeScanned = async ({ type, data }) => {
         // console.log(data)
         setScanned(true)
-        let rest = await Search.findByBarcode({hash : state.hash, query : data})
+        let rest = await Search.findByBarcode({hash : state.hash, query : data, docID : state.document.id})
         if(rest.result == 'ok') {
             setItems(rest.data)
             if(rest.data.length === 1) {
@@ -50,11 +50,15 @@ export const DocumentScanner = (props) => {
         actionSheetRef.current?.show()
     }
 
-    const addProduct = (product) => {
-        addItemList(product, state)
-        actionSheetRef.current?.hide()
-        setResult(null)
-        setScanned(false)
+    const addProduct = async(product) => {
+        let rest = await DoucmentAPI.addItem(product)
+        if(rest.result == 'ok') {
+            actionSheetRef.current?.hide()
+            setResult(null)
+            setScanned(false)
+        } else {
+            alert(rest.message)
+        }
     }
     
     const btnScan = () => (

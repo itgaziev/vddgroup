@@ -12,10 +12,8 @@ export const ItemList = (props) => {
         product_counter,
         parameter_value,
         parameter_code,
-        prices,
-        stock,
-        users,
-        storeCode,
+        store_count,
+        count,
         changeProduct
     } = props
 
@@ -23,39 +21,44 @@ export const ItemList = (props) => {
 
     const getTitle = () => (parameter_value == null) ? product_name : product_name + ' Хар(' + parameter_value +')'
 
-    const countScan = () => {
-        let count = 0;
-        if(props.userEditID !== undefined) {
-            return props.count
-        } else {
-            if(users !== undefined) users.map(item => count += parseFloat(item.count))
-        }
-
-        return count
-    }
-
-    const getStoreCount = () => {
-        let count = 0;
-        if(stock !== null && stock !== undefined) {
-            stock.map(item => {
-                if(item.store_code == storeCode) count = item.count
-            })
-        }
-
-        return count
-    }
-
     return (
         <TouchableOpacity style={ styles.box } onPress={ () => changeProduct(props) }>
             <Text style={ styles.title }>{ getTitle() }</Text>
             <View style={ styles.row }>
                 <View style={ styles.left }>
-                    <Text style={ styles.text }>На складе: { getStoreCount() } { product_counter }</Text>
-                    <Text style={ styles.text }>Сканировано: { countScan() } { product_counter }</Text>
+                    <Text style={ styles.text }>На складе: { store_count } { product_counter }</Text>
+                    <Text style={ styles.text }>Сканировано: { count } { product_counter }</Text>
                 </View>
                 <View style={ styles.right }>
                     <Text style={ styles.text }>Код товара: { product_code }</Text>
                     <Text style={ styles.text }>Артикул: { product_sku }</Text>
+                </View>
+            </View>
+        </TouchableOpacity>
+    )
+}
+
+export const ItemListOptimizate = (props) => {
+    const { item, route, navigation } = props
+    const { state } = React.useContext(AppContext)
+
+    const getTitle = () => (item.parameter_value == null) ? item.product_name : item.product_name + ' Хар(' + item.parameter_value +')'
+    const openDetail = () => {
+        console.log('press')
+        navigation.navigate("DocumentProductScreen", { title : 'Просмотор товара', itemID : item.id })
+    }
+
+    return (
+        <TouchableOpacity style={ styles.box } onPress={ () =>  openDetail() }>
+            <Text style={ styles.title }>{ getTitle() }</Text>
+            <View style={ styles.row }>
+                <View style={ styles.left }>
+                    <Text style={ styles.text }>На складе: { item.store_count } { item.product_counter }</Text>
+                    <Text style={ styles.text }>Сканировано: { item.count } { item.product_counter }</Text>
+                </View>
+                <View style={ styles.right }>
+                    <Text style={ styles.text }>Код товара: { item.product_code }</Text>
+                    <Text style={ styles.text }>Артикул: { item.product_sku }</Text>
                 </View>
             </View>
         </TouchableOpacity>

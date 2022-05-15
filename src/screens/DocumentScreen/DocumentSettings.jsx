@@ -60,13 +60,13 @@ export const DocumentSettings = (props) => {
     }
 
     const saveSettings = async() => {
-        let arAccess = []
-        access.map(item => {
-            if(item.access == 1) arAccess.push(item.id)
-        });
+        // let arAccess = []
+        // access.map(item => {
+        //     if(item.access == 1) arAccess.push(item.id)
+        // });
 
         const table = {
-            access : arAccess,
+            access : [],
             store_code : store.store_code,
             status : status
         }
@@ -74,18 +74,6 @@ export const DocumentSettings = (props) => {
         await updateDocumentSettings(state.hash, { docID : docID, table : table })
         navigation.goBack()
     }
-
-    const accessUser = () => (
-        <View style={ styles.label }>
-            <Text style={ styles.labelTitle }>Доступ: </Text>
-            <FlatList
-                data={access}
-                keyExtractor={ item => item.id}
-                renderItem={(item, index) => <UserItem item={item.item} index={index} handle={toggleAccess} /> }
-                style={ styles.listUser }
-            />
-        </View>
-    )
 
     const aproveModalRemove = () => {
         Alert.alert(
@@ -155,7 +143,7 @@ export const DocumentSettings = (props) => {
                     />
                 </View>
                 
-                { state.document.type == 'stock' ? accessUser() : null }
+                {/* { state.document.type == 'stock' ? accessUser() : null } */}
 
                 <TouchableOpacity style={ styles.save } onPress={() => saveSettings() }>
                     <Text style={ styles.saveText }>Сохранить настройки</Text>
