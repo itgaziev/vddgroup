@@ -47,6 +47,27 @@ export const DoucmentAPI = {
 
         return rest
     },
+    loadItems : async({hash, docID, page}) => {
+        let rest = await connect({
+            hash : hash,
+            data : {
+                docID : docID,
+                page : page
+            }
+        }, 'api/v1/document/loadItems')
+
+        return rest
+    },
+    getItem : async({hash, itemID}) => {
+        let rest = await connect({
+            hash : hash,
+            data : {
+                itemID : itemID
+            }
+        }, 'api/v1/document/getItem')
+
+        return rest
+    },
     updateDocument : async({ hash, data }) => {
         let rest = await connect({
             hash : hash,
@@ -66,25 +87,53 @@ export const DoucmentAPI = {
         //console.log(rest)
         return rest
     },
-    updateItems : async({hash, userID, docID, data}) => {
-        let rest = await connect({
-            hash : hash,
-            data : {
-                docID : docID,
-                userID : userID,
-                items : data
-            }
-        }, 'api/v1/document/updateItems')
-        //console.log(rest)
-        return rest
-    },
-    removeItem : async({product_code, parameter_code, docID, hash}) => {
+    // updateItems : async({hash, userID, docID, data}) => {
+    //     let rest = await connect({
+    //         hash : hash,
+    //         data : {
+    //             docID : docID,
+    //             userID : userID,
+    //             items : data
+    //         }
+    //     }, 'api/v1/document/updateItems')
+    //     //console.log(rest)
+    //     return rest
+    // },
+    addItem : async({hash, docID, product_code, parameter_code, count, price}) => {
         let rest = await connect({
             hash : hash,
             data : {
                 docID : docID,
                 product_code : product_code,
-                parameter_code : parameter_code
+                parameter_code : parameter_code,
+                count : count,
+                price : price
+            }
+        }, 'api/v1/document/addItem')
+
+        
+
+        return rest
+    },
+    setItem : async({ hash, itemID, count, price}) => {
+        let rest = await connect({
+            hash : hash,
+            data : {
+                itemID : itemID,
+                count : count,
+                price : price
+            }
+        }, 'api/v1/document/setItem')
+
+        
+
+        return rest
+    },
+    removeItem : async({itemID, hash}) => {
+        let rest = await connect({
+            hash : hash,
+            data : {
+                itemID : itemID,
             }
         }, 'api/v1/document/removeItem')
 
@@ -103,41 +152,45 @@ export const DoucmentAPI = {
 }
 
 export const Search = {
-    findByBarcode : async({hash, query}) => {
+    findByBarcode : async({hash, query, docID = null}) => {
         let rest = await connect({
             hash : hash,
             data : {
-                query : query
+                query : query,
+                docID : docID
             }
         }, 'api/v1/search/findByBarcode')
         //console.log(rest)
         return rest
     },
-    findByCode : async({hash, query}) => {
+    findByCode : async({hash, query, docID = null}) => {
         let rest = await connect({
             hash : hash,
             data : {
-                query : query
+                query : query,
+                docID : docID
             }
         }, 'api/v1/search/findByCode')
         //console.log(rest)
         return rest
     },
-    findBySku : async({hash, query}) => {
+    findBySku : async({hash, query, docID = null}) => {
         let rest = await connect({
             hash : hash,
             data : {
-                query : query
+                query : query,
+                docID : docID
             }
         }, 'api/v1/search/findBySku')
         //console.log(rest)
         return rest
     },
-    findByName : async({hash, query}) => {
+    findByName : async({hash, query, docID = null}) => {
         let rest = await connect({
             hash : hash,
             data : {
-                query : query
+                query : query,
+                docID : docID
             }
         }, 'api/v1/search/findByName')
         //console.log(rest)

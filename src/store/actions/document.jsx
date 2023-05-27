@@ -6,7 +6,7 @@ import { initialState } from "../initialState"
 export const setDocumentState = dispatch => async (hash, docID) => {
     let rest = await DoucmentAPI.readDocument({
         hash : hash,
-        docID : docID
+        docID : docID,
     })
 
     if(rest.result == 'ok') {
@@ -15,7 +15,17 @@ export const setDocumentState = dispatch => async (hash, docID) => {
         dispatch({
             type : actionType.SET_DOCUMENT,
             payload : {
-                document : document
+                document : {
+                    id : document.id,
+                    access : document.access,
+                    date : document.date,
+                    status : document.status,
+                    store_code : document.store_code,
+                    totalCount : document.totalCount,
+                    totalPrice : document.totalPrice,
+                    type : document.type,
+                    user_id : document.user_id
+                }
             }
         })
     } else {
@@ -89,6 +99,7 @@ export const addItemList = dispatch => (product, state) => {
     itemlist.map(item => {
         if(item.product_code === product.product_code && item.parameter_code === product.parameter_code) {
             item.count += parseFloat(product.count)
+            
             found = true
         }
     })

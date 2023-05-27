@@ -117,7 +117,8 @@ export const GlobalStyle = StyleSheet.create({
     droidSafeArea: {
         flex: 1,
         backgroundColor: colors.primary,
-        paddingTop: Platform.OS === 'android' ? 0 : 0
+        paddingTop: Platform.OS === 'android' ? 0 : 40,
+        paddingBottom: Platform.OS === 'android' ? 0 : 40,
     },
     header : {
         height: 55

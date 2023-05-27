@@ -6,6 +6,7 @@ import { DocumentRead, DocumentSettings, DocumentCreate, DocumentEdit, DocumentS
 import { SearchScreen } from "./screens/SearchScreen"
 import { Print2Screen } from "./screens/Print2Screen"
 import { ArchiveScreen } from "./screens/ArchiveScreen"
+import { DocumentProductScreen } from "./screens/DocumentScreen/DocumentProductScreen"
 
 
 const HomeStack = createNativeStackNavigator()
@@ -26,6 +27,7 @@ export const HomeStackScreen = (props) => {
             <HomeStack.Screen name="Home" component={HomeScreen} options={{ header: (props) => <Header {...props} />, title : 'VDD GROUP'}} />
             <HomeStack.Screen name="DocumentRead" component={DocumentRead} options={{ header: (props) => <HeaderDetail {...props} /> }}/>
             <HomeStack.Screen name="DocumentEdit" component={DocumentEdit} options={{ header: (props) => <HeaderDetail {...props} /> }}/>
+            <HomeStack.Screen name="DocumentProductScreen" component={DocumentProductScreen} options={{ header: (props) => <HeaderDetail {...props} /> }}/>
             <HomeStack.Screen name="DocumentCreate" component={DocumentCreate} options={{ header: (props) => <HeaderDetail {...props} /> }}/>
             <HomeStack.Screen name="DocumentSettings" component={DocumentSettings} options={{ header: (props) => <HeaderDetail {...props} /> }}/>
             <HomeStack.Screen name="DocumentScanner" component={DocumentScanner} options={{ header: (props) => <HeaderDetail {...props} /> }}/>
@@ -49,6 +51,7 @@ export const StockStackScreen = (props) => {
             <StockStack.Screen name="DocumentRead" component={DocumentRead} options={{ header: (props) => <HeaderDetail {...props} /> }}/>
             <StockStack.Screen name="DocumentEdit" component={DocumentEdit} options={{ header: (props) => <HeaderDetail {...props} /> }}/>
             <StockStack.Screen name="DocumentCreate" component={DocumentCreate} options={{ header: (props) => <HeaderDetail {...props} /> }}/>
+            <StockStack.Screen name="DocumentProductScreen" component={DocumentProductScreen} options={{ header: (props) => <HeaderDetail {...props} /> }}/>
             <StockStack.Screen name="DocumentSettings" component={DocumentSettings} options={{ header: (props) => <HeaderDetail {...props} /> }}/>
             <StockStack.Screen name="DocumentScanner" component={DocumentScanner} options={{ header: (props) => <HeaderDetail {...props} /> }}/>
             <StockStack.Screen name="DocumentSearch" component={DocumentSearch} options={{ header: (props) => <HeaderDetail {...props} /> }}/>
@@ -62,6 +65,7 @@ export const RecieptStackScreen = (props) => {
             <RecieptStack.Screen name="Reciept" component={RecieptScreen} options={{ header: (props) => <Header {...props} />, title : 'Приходная наклодная'}}/>
             <RecieptStack.Screen name="DocumentRead" component={DocumentRead} options={{ header: (props) => <HeaderDetail {...props} /> }}/>
             <RecieptStack.Screen name="DocumentEdit" component={DocumentEdit} options={{ header: (props) => <HeaderDetail {...props} /> }}/>
+            <RecieptStack.Screen name="DocumentProductScreen" component={DocumentProductScreen} options={{ header: (props) => <HeaderDetail {...props} /> }}/>
             <RecieptStack.Screen name="DocumentCreate" component={DocumentCreate} options={{ header: (props) => <HeaderDetail {...props} /> }}/>
             <RecieptStack.Screen name="DocumentSettings" component={DocumentSettings} options={{ header: (props) => <HeaderDetail {...props} /> }}/>
             <RecieptStack.Screen name="DocumentScanner" component={DocumentScanner} options={{ header: (props) => <HeaderDetail {...props} /> }}/>
@@ -76,6 +80,7 @@ export const OrderStackScreen = (props) => {
             <OrderStack.Screen name="Order" component={OrderScreen} options={{ header: (props) => <Header {...props} />, title : 'Заказ поставщика'}}/>
             <OrderStack.Screen name="DocumentRead" component={DocumentRead} options={{ header: (props) => <HeaderDetail {...props} /> }}/>
             <OrderStack.Screen name="DocumentEdit" component={DocumentEdit} options={{ header: (props) => <HeaderDetail {...props} /> }}/>
+            <OrderStack.Screen name="DocumentProductScreen" component={DocumentProductScreen} options={{ header: (props) => <HeaderDetail {...props} /> }}/>
             <OrderStack.Screen name="DocumentCreate" component={DocumentCreate} options={{ header: (props) => <HeaderDetail {...props} /> }}/>
             <OrderStack.Screen name="DocumentSettings" component={DocumentSettings} options={{ header: (props) => <HeaderDetail {...props} /> }}/>
             <OrderStack.Screen name="DocumentScanner" component={DocumentScanner} options={{ header: (props) => <HeaderDetail {...props} /> }}/>
@@ -91,6 +96,7 @@ export const PrintStackScreen = (props) => {
             <PrintStack.Screen name="DocumentRead" component={DocumentRead} options={{ header: (props) => <HeaderDetail {...props} /> }}/>
             <PrintStack.Screen name="DocumentEdit" component={DocumentEdit} options={{ header: (props) => <HeaderDetail {...props} /> }}/>
             <PrintStack.Screen name="DocumentCreate" component={DocumentCreate} options={{ header: (props) => <HeaderDetail {...props} /> }}/>
+            <PrintStack.Screen name="DocumentProductScreen" component={DocumentProductScreen} options={{ header: (props) => <HeaderDetail {...props} /> }}/>
             <PrintStack.Screen name="DocumentSettings" component={DocumentSettings} options={{ header: (props) => <HeaderDetail {...props} /> }}/>
             <PrintStack.Screen name="DocumentScanner" component={DocumentScanner} options={{ header: (props) => <HeaderDetail {...props} /> }}/>
             <PrintStack.Screen name="DocumentSearch" component={DocumentSearch} options={{ header: (props) => <HeaderDetail {...props} /> }}/>
@@ -104,6 +110,7 @@ export const Print2StackScreen = (props) => {
             <Print2Stack.Screen name="Print2" component={Print2Screen} options={{ header: (props) => <Header {...props} />, title : 'Печать цеников'}}/>
             <Print2Stack.Screen name="DocumentRead" component={DocumentRead} options={{ header: (props) => <HeaderDetail {...props} /> }}/>
             <Print2Stack.Screen name="DocumentEdit" component={DocumentEdit} options={{ header: (props) => <HeaderDetail {...props} /> }}/>
+            <Print2Stack.Screen name="DocumentProductScreen" component={DocumentProductScreen} options={{ header: (props) => <HeaderDetail {...props} /> }}/>
             <Print2Stack.Screen name="DocumentCreate" component={DocumentCreate} options={{ header: (props) => <HeaderDetail {...props} /> }}/>
             <Print2Stack.Screen name="DocumentSettings" component={DocumentSettings} options={{ header: (props) => <HeaderDetail {...props} /> }}/>
             <Print2Stack.Screen name="DocumentScanner" component={DocumentScanner} options={{ header: (props) => <HeaderDetail {...props} /> }}/>
@@ -129,6 +136,7 @@ export const ArchiveStackScreen = (props) => {
             <ArchiveStack.Screen name="DocumentEdit" component={DocumentEdit} options={{ header: (props) => <HeaderDetail {...props} /> }}/>
             <ArchiveStack.Screen name="DocumentCreate" component={DocumentCreate} options={{ header: (props) => <HeaderDetail {...props} /> }}/>
             <ArchiveStack.Screen name="DocumentSettings" component={DocumentSettings} options={{ header: (props) => <HeaderDetail {...props} /> }}/>
+            <ArchiveStack.Screen name="DocumentProductScreen" component={DocumentProductScreen} options={{ header: (props) => <HeaderDetail {...props} /> }}/>
             <ArchiveStack.Screen name="DocumentScanner" component={DocumentScanner} options={{ header: (props) => <HeaderDetail {...props} /> }}/>
             <ArchiveStack.Screen name="DocumentSearch" component={DocumentSearch} options={{ header: (props) => <HeaderDetail {...props} /> }}/>
         </ArchiveStack.Navigator>
